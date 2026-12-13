@@ -1,0 +1,95 @@
+diff --git a/res/values-night/colors.xml b/res/values-night/colors.xml
+index 989846c5e..74a47ab14 100644
+--- a/res/values-night/colors.xml
++++ b/res/values-night/colors.xml
+@@ -745,4 +745,5 @@
+     <color name="widget_editor_text_position_cell_bg_color">#1fffffff</color>
+     <color name="window_background">@color/black_100_transparent</color>
+     <color name="window_background_card_style">@color/black_100_transparent</color>
++    <color name="redwood_status_bar_bg">@color/miuix_default_color_surface_dark</color>
+ </resources>
+diff --git a/res/values/colors.xml b/res/values/colors.xml
+index 9231678d2..e78121f37 100644
+--- a/res/values/colors.xml
++++ b/res/values/colors.xml
+@@ -2603,4 +2603,5 @@
+     <color name="window_background_card_style">#f7f7f7</color>
+     <color name="word_photo_color">#f4ffffff</color>
+     <color name="word_photo_color_dark">#66ffffff</color>
++    <color name="redwood_status_bar_bg">@color/miuix_default_color_surface_light</color>
+ </resources>
+diff --git a/res/values/integers.xml b/res/values/integers.xml
+index 15abd100b..7e85712cc 100644
+--- a/res/values/integers.xml
++++ b/res/values/integers.xml
+@@ -218,5 +218,5 @@
+     <integer name="trash_thumbnail_columns_land">8</integer>
+     <integer name="widget_alpha_anim_enter_duration">200</integer>
+     <integer name="widget_alpha_anim_exit_duration">200</integer>
+-    <integer name="window_translucent_status">100</integer>
++    <integer name="window_translucent_status">0</integer>
+ </resources>
+diff --git a/res/values/styles.xml b/res/values/styles.xml
+index 0472d7926..55334c29a 100644
+--- a/res/values/styles.xml
++++ b/res/values/styles.xml
+@@ -2804,7 +2804,7 @@
+     </style>
+     <style name="GalleryTheme" parent="@style/GalleryTheme.Light">
+         <item name="actionBarTitleEnableEllipsis">true</item>
+-        <item name="android:statusBarColor">?android:attr/colorBackground</item>
++        <item name="android:statusBarColor">@color/redwood_status_bar_bg</item>
+         <item name="android:windowLightStatusBar">@bool/redwood_status_bar_light</item>
+         <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+     </style>
+@@ -2819,6 +2819,7 @@
+         <item name="bottomSheetStyle">@style/AddAlbum.BottomSheet</item>
+     </style>
+     <style name="GalleryTheme.AlbumActivity" parent="@style/GalleryTheme.SplitActionBar.Blur">
++        <item name="android:statusBarColor">@color/pinned_gallery_bg_color_surface_low</item>
+         <item name="android:windowBackground">@color/pinned_gallery_bg_color_surface_low</item>
+         <item name="android:actionBarStyle">@style/Gallery.Widget.ActionBar.Album</item>
+         <item name="actionBarBackground">@color/pinned_gallery_bg_color_surface_low</item>
+@@ -3002,6 +3003,7 @@
+         <item name="android:fastScrollThumbDrawable">@drawable/fast_scroll_thumb</item>
+     </style>
+     <style name="GalleryTheme.HomePage" parent="@style/Theme.DayNight.Navigator">
++        <item name="android:statusBarColor">@color/gallery_content_bg</item>
+         <item name="android:windowBackground">@color/gallery_content_bg</item>
+         <item name="android:actionBarStyle">@style/Gallery.Widget.ActionBar.NoDisplay.CustomBackground</item>
+         <item name="android:fastScrollThumbDrawable">@drawable/fast_scroll_thumb</item>
+@@ -5223,6 +5225,8 @@
+         <item name="windowNoTitle">true</item>
+     </style>
+     <style name="Theme.Dark" parent="@style/Theme">
++        <item name="android:statusBarColor">@color/miuix_default_color_surface_dark</item>
++        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+         <item name="android:textColorPrimary">@color/miuix_appcompat_text_color_primary_dark</item>
+         <item name="android:textColorSecondary">@color/miuix_appcompat_secondary_text_dark</item>
+         <item name="android:textColorHintInverse">@color/miuix_appcompat_hint_edit_text_color_light</item>
+@@ -5791,6 +5795,9 @@
+         <item name="windowNoTitle">true</item>
+     </style>
+     <style name="Theme.Light" parent="@style/Theme">
++        <item name="android:statusBarColor">@color/miuix_default_color_surface_light</item>
++        <item name="android:windowLightStatusBar">true</item>
++        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+         <item name="android:textColorPrimary">@color/miuix_appcompat_text_color_primary_light</item>
+         <item name="android:textColorSecondary">@color/miuix_appcompat_secondary_text_light</item>
+         <item name="android:textColorHintInverse">@color/miuix_appcompat_hint_edit_text_color_dark</item>
+diff --git a/smali_classes2/miuix/appcompat/app/LayoutUiModeHelper.smali b/smali_classes2/miuix/appcompat/app/LayoutUiModeHelper.smali
+index 214daef95..374b3e82e 100644
+--- a/smali_classes2/miuix/appcompat/app/LayoutUiModeHelper.smali
++++ b/smali_classes2/miuix/appcompat/app/LayoutUiModeHelper.smali
+@@ -116,10 +116,6 @@
+     invoke-virtual {p1, v2}, Landroid/view/Window;->addFlags(I)V
+ 
+     :goto_0
+-    const/high16 p0, 0x4000000
+-
+-    .line 64
+-    invoke-virtual {p1, p0}, Landroid/view/Window;->addFlags(I)V
+-
++    # Do not set the translucent status bar flag, it hides the status bar color
+     return-void
+ .end method
