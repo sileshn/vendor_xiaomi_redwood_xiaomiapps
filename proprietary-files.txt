@@ -4,3 +4,6 @@ system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem-h4.apk
 
 # Scanner, the camera hands QR results to it
 mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiScanner.apk|e2f1d2cd0e5d70eb62c80f0db07cbdb7b1715929|7adcc692ab120cdd68459137508d22e2bf59f80c
+
+# Sound Recorder, from the nezha dump too. Rebuilt in full, see extract-files.py
+mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|a2de3b32dcc37b8ce3ab955f9802c2999a3999ed

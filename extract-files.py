@@ -91,11 +91,27 @@ class apk_patch_fixup(blob_fixup):
                 dst.write(src.read())
 
 
+class apk_rebuild_fixup(apk_patch_fixup):
+    """Rebuild the whole APK, resources included, from the patched smali.
+
+    For apps whose patches also touch resources or that don't depend on their
+    encrypted asset names (Sound Recorder).
+    """
+
+    def apktool_pack_impl(self, ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+        with TemporaryDirectory() as framework:
+            run_cmd([java_path, '-jar', apktool_path, 'if', MIUI_FRAMEWORK, '-p', framework])
+            run_cmd([java_path, '-jar', apktool_path, 'b', tmp_dir, '-o', file_path,
+                     '-p', framework])
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk': apk_rebuild_fixup()
+        .apktool_patch('patches/MIUISoundRecorder'),
     'system/app/MiuiScanner/MiuiScanner.apk': apk_patch_fixup()
         .apktool_patch('patches/MiuiScanner'),
 }  # fmt: skip

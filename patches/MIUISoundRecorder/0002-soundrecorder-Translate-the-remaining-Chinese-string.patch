@@ -1,0 +1,27 @@
+From e090be1bfd0d2ca35c0b05832f77907a634edd04 Mon Sep 17 00:00:00 2001
+From: "DeepSeek V4.1 Flash Free" <opencode@localhost>
+Date: Fri, 16 Oct 2026 00:37:23 +0900
+Subject: [PATCH 2/2] soundrecorder: Translate the remaining Chinese strings to
+ Korean
+
+---
+ res/values-ko/strings.xml | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/res/values-ko/strings.xml b/res/values-ko/strings.xml
+index 9e8e4de..1b424be 100644
+--- a/res/values-ko/strings.xml
++++ b/res/values-ko/strings.xml
+@@ -1002,4 +1002,9 @@
+     <string name="year_month_day_hour_minute_format">yyyy년M월d일 HH.mm</string>
+     <string name="year_month_format">yyyy년 M월</string>
+     <string name="yesterday">어제</string>
++
++    <!-- PixelOS: Korean translations for strings whose default value is Chinese-only -->
++    <string name="icp_info">ICP 등록번호: 京ICP备10046444号-160A</string>
++    <string name="summary_content_more">글자 수가 너무 많아 요약을 시작하지 않았습니다</string>
++    <string name="summary_content_short">글자 수가 너무 적어 요약을 시작하지 않았습니다</string>
+ </resources>
+-- 
+2.55.0
+

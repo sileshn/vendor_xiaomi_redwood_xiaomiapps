@@ -22,15 +22,22 @@ one by one.
 | App | Package | Source | Patches |
 | --- | --- | --- | --- |
 | MiuiScanner | `com.xiaomi.scanner` | nezha OS4.0.0.10.XPAMIXM, 13.2204.30 | `patches/MiuiScanner/` |
+| MIUISoundRecorder | `com.android.soundrecorder` | nezha OS4.0.0.10.XPAMIXM, ported from the renoir repo | `patches/MIUISoundRecorder/` |
 
 The scanner opens the QR results of the camera, so the camera needs it.
 It is installed as an ordinary system app.
 
+The sound recorder is a privileged app and replaces the Lineage Recorder. Its
+privapp allowlist is `configs/permissions/privapp-permissions-miuisoundrecorder.xml`
+and `common.mk` installs it, so add a new privileged permission there when the
+app starts requesting one.
+
 ### Patched apps
 
 Code patches live in `patches/<App>/` and are applied to the decoded smali by
-extract-files. Resources stay stock: only the dex files and the manifest come
-from the rebuilt APK. A normal extraction keeps the committed APK, to rebuild
+extract-files. For the scanner, resources stay stock: only the dex files and the
+manifest come from the rebuilt APK (`apk_patch_fixup`). The sound recorder is
+rebuilt in full (`apk_rebuild_fixup`). A normal extraction keeps the committed APK, to rebuild
 it from a nezha dump remove it first:
 
 ```

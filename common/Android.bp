@@ -14,3 +14,17 @@ android_app_import {
         enabled: false,
     },
 }
+
+android_app_import {
+    name: "MIUISoundRecorder",
+    owner: "xiaomi/redwood-xiaomiapps",
+    apk: "proprietary/system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk",
+    overrides: [
+        "Recorder",
+    ],
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}

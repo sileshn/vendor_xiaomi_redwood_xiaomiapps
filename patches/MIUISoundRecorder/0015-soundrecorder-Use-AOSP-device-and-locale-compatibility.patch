@@ -1,0 +1,1178 @@
+--- a/smali/G1/f.smali
++++ b/smali/G1/f.smali
+@@ -609,7 +609,7 @@
+ 
+     if-eqz v3, :cond_3
+ 
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {p0}, Lcom/miui/compat/AospCompat;->xiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
+--- a/smali/com/android/soundrecorder/AiSettingsActivity$a.smali
++++ b/smali/com/android/soundrecorder/AiSettingsActivity$a.smali
+@@ -190,7 +190,7 @@
+     :cond_5
+     const-string v3, "support_voip_record"
+ 
+-    invoke-static {v3, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v3, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v3
+ 
+--- a/smali/com/android/soundrecorder/SoundRecorderSettings$a.smali
++++ b/smali/com/android/soundrecorder/SoundRecorderSettings$a.smali
+@@ -178,7 +178,7 @@
+     :cond_4
+     const-string v7, "support_voip_record"
+ 
+-    invoke-static {v7, v5}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v5}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v7
+ 
+--- a/smali/com/android/soundrecorder/SoundRecorderSettings.smali
++++ b/smali/com/android/soundrecorder/SoundRecorderSettings.smali
+@@ -1619,7 +1619,7 @@
+ 
+     if-eqz v0, :cond_1
+ 
+-    invoke-static {v4, v3}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v4, v3}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v0
+ 
+@@ -1637,7 +1637,7 @@
+     goto :goto_0
+ 
+     :cond_1
+-    invoke-static {v4, v3}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v4, v3}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v0
+ 
+@@ -2061,7 +2061,7 @@
+     :try_start_0
+     const-string v1, "support_record_param"
+ 
+-    invoke-static {v1, v0}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v1, v0}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v0
+     :try_end_0
+--- a/smali/com/android/soundrecorder/database/d.smali
++++ b/smali/com/android/soundrecorder/database/d.smali
+@@ -1021,11 +1021,11 @@
+ 
+     if-nez v7, :cond_e
+ 
+-    sget-boolean v7, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/16 v7, 0x1
+ 
+     if-nez v7, :cond_e
+ 
+-    sget-boolean v7, Lmiui/os/Build;->IS_ALPHA_BUILD:Z
++    const/16 v7, 0x0
+ 
+     if-eqz v7, :cond_d
+ 
+--- a/smali/com/android/soundrecorder/settingprovider/RecSettingProvider.smali
++++ b/smali/com/android/soundrecorder/settingprovider/RecSettingProvider.smali
+@@ -333,7 +333,7 @@
+     :cond_4
+     const-string p0, "support_voip_record"
+ 
+-    invoke-static {p0, p5}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {p0, p5}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result p0
+ 
+--- a/smali/com/android/soundrecorder/y1.smali
++++ b/smali/com/android/soundrecorder/y1.smali
+@@ -347,27 +347,27 @@
+     :try_start_4
+     const-string v7, "support_stereo_record"
+ 
+-    invoke-static {v7, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     const-string v7, "is_xiaomi_device"
+ 
+-    invoke-static {v7, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     const-string v7, "support_hd_record_param"
+ 
+-    invoke-static {v7, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     const-string v7, "support_record_param"
+ 
+-    invoke-static {v7, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     const-string v7, "support_interview_record_param"
+ 
+-    invoke-static {v7, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     const-string v7, "support_24bit_record"
+ 
+-    invoke-static {v7, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v7, v2}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+     :try_end_4
+     .catchall {:try_start_4 .. :try_end_4} :catchall_2
+ 
+--- a/smali/com/market/sdk/AppstoreAppInfo.smali
++++ b/smali/com/market/sdk/AppstoreAppInfo.smali
+@@ -153,7 +153,7 @@
+     .locals 2
+ 
+     :try_start_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    const/16 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+@@ -171,7 +171,7 @@
+     goto :goto_0
+ 
+     :cond_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_1
+ 
+--- /dev/null
++++ b/smali/com/miui/compat/AospCompat.smali
+@@ -0,0 +1,206 @@
++.class public final Lcom/miui/compat/AospCompat;
++.super Ljava/lang/Object;
++.source "AospCompat.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .locals 0
++
++    .line 7
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static checkRegion(Ljava/lang/String;)Z
++    .locals 1
++
++    .line 12
++    if-eqz p0, :cond_0
++
++    invoke-static {}, Lcom/miui/compat/AospCompat;->region()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_0
++
++    const/4 p0, 0x1
++
++    goto :goto_0
++
++    :cond_0
++    const/4 p0, 0x0
++
++    :goto_0
++    return p0
++.end method
++
++.method public static lowerRoot(Ljava/lang/String;)Ljava/lang/String;
++    .locals 1
++
++    .line 8
++    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method public static region()Ljava/lang/String;
++    .locals 1
++
++    .line 10
++    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++.method public static totalRamGiB()I
++    .locals 5
++
++    .line 15
++    :try_start_0
++    new-instance v0, Ljava/io/BufferedReader;
++
++    new-instance v1, Ljava/io/FileReader;
++
++    const-string v2, "/proc/meminfo"
++
++    invoke-direct {v1, v2}, Ljava/io/FileReader;-><init>(Ljava/lang/String;)V
++
++    invoke-direct {v0, v1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
++    :try_end_0
++    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
++    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
++
++    .line 17
++    :cond_0
++    :try_start_1
++    invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_1
++
++    .line 18
++    const-string v2, "MemTotal:"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_0
++
++    .line 19
++    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "\\s+"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v1
++
++    const/4 v2, 0x1
++
++    aget-object v1, v1, v2
++
++    invoke-static {v1}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
++
++    move-result-wide v1
++
++    const-wide/32 v3, 0x100000
++
++    div-long/2addr v1, v3
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    long-to-int v1, v1
++
++    .line 22
++    :try_start_2
++    invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
++
++    .line 19
++    return v1
++
++    .line 22
++    :cond_1
++    invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
++    :try_end_2
++    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
++    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_0
++
++    .line 24
++    goto :goto_1
++
++    .line 15
++    :catchall_0
++    move-exception v1
++
++    :try_start_3
++    invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_1
++
++    goto :goto_0
++
++    :catchall_1
++    move-exception v0
++
++    :try_start_4
++    invoke-virtual {v1, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_0
++    throw v1
++    :try_end_4
++    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
++    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_4} :catch_0
++
++    .line 22
++    :catch_0
++    move-exception v0
++
++    .line 25
++    :goto_1
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public static upperRoot(Ljava/lang/String;)Ljava/lang/String;
++    .locals 1
++
++    .line 9
++    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method public static featureBoolean(Ljava/lang/String;Z)Z
++    .locals 0
++    return p1
++.end method
++.method public static xiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    .locals 1
++    const/4 v0, 0x0
++    return-object v0
++.end method
+--- a/smali/j1/g.smali
++++ b/smali/j1/g.smali
+@@ -428,53 +428,9 @@
+ .end method
+ 
+ .method public static e()Ljava/lang/String;
+-    .locals 2
+-
+-    const-string v0, "ro.miui.region"
+-
+-    invoke-static {v0}, Lj1/g;->d(Ljava/lang/String;)Ljava/lang/String;
+-
++    .locals 1
++    invoke-static {}, Lcom/miui/compat/AospCompat;->region()Ljava/lang/String;
+     move-result-object v0
+-
+-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_0
+-
+-    const-string v0, "ro.product.locale.region"
+-
+-    invoke-static {v0}, Lj1/g;->d(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_0
+-
+-    const-string v0, "persist.sys.country"
+-
+-    invoke-static {v0}, Lj1/g;->d(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_0
+-
+-    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    :cond_0
+     return-object v0
+ .end method
+ 
+--- /dev/null
++++ b/smali/miui/util/HapticFeedbackUtil.smali
+@@ -0,0 +1,55 @@
++.class public Lmiui/util/HapticFeedbackUtil;
++.super Ljava/lang/Object;
++.source "HapticFeedbackUtil.java"
++
++
++# direct methods
++.method public constructor <init>(Landroid/content/Context;Z)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static isSupportLinearMotorVibrate()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public static isSupportLinearMotorVibrate(I)Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++
++# virtual methods
++.method public performExtHapticFeedback(I)Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public performHapticFeedback(IZ)Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public performHapticFeedback(Landroid/os/VibrationAttributes;IZ)Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
+--- a/smali/x2/m.smali
++++ b/smali/x2/m.smali
+@@ -1383,7 +1383,7 @@
+     :try_start_0
+     const-string v10, "support_stereo_record"
+ 
+-    invoke-static {v10, v5}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v10, v5}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v10
+ 
+@@ -1448,7 +1448,7 @@
+ 
+     if-eqz v9, :cond_2
+ 
+-    invoke-static {v12, v5}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v12, v5}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v9
+ 
+@@ -1471,7 +1471,7 @@
+     goto :goto_2
+ 
+     :cond_2
+-    invoke-static {v12, v5}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v12, v5}, Lcom/miui/compat/AospCompat;->featureBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v9
+ 
+--- a/smali_classes2/E4/b.smali
++++ b/smali_classes2/E4/b.smali
+@@ -229,203 +229,7 @@
+ 
+     sput v0, LE4/b;->A:I
+ 
+-    :try_start_0
+-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    const/16 v3, 0x21
+-
+-    const-string v4, "com.miui.performance.DeviceLevelUtils"
+-
+-    if-le v0, v3, :cond_0
+-
+-    :try_start_1
+-    new-instance v0, Ldalvik/system/PathClassLoader;
+-
+-    const-string v3, "/system_ext/framework/MiuiBooster.jar"
+-
+-    invoke-static {}, Ljava/lang/ClassLoader;->getSystemClassLoader()Ljava/lang/ClassLoader;
+-
+-    move-result-object v5
+-
+-    invoke-direct {v0, v3, v5}, Ldalvik/system/PathClassLoader;-><init>(Ljava/lang/String;Ljava/lang/ClassLoader;)V
+-
+-    sput-object v0, LE4/b;->n:Ldalvik/system/PathClassLoader;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v0
+-
+-    sput-object v0, LE4/b;->m:Ljava/lang/Class;
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception v0
+-
+-    goto :goto_1
+-
+-    :cond_0
+-    new-instance v0, Ldalvik/system/PathClassLoader;
+-
+-    const-string v3, "/system/framework/MiuiBooster.jar"
+-
+-    invoke-static {}, Ljava/lang/ClassLoader;->getSystemClassLoader()Ljava/lang/ClassLoader;
+-
+-    move-result-object v5
+-
+-    invoke-direct {v0, v3, v5}, Ldalvik/system/PathClassLoader;-><init>(Ljava/lang/String;Ljava/lang/ClassLoader;)V
+-
+-    sput-object v0, LE4/b;->n:Ldalvik/system/PathClassLoader;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v0
+-
+-    sput-object v0, LE4/b;->m:Ljava/lang/Class;
+-
+-    :goto_0
+-    sget-object v0, LE4/b;->m:Ljava/lang/Class;
+-
+-    const-class v3, Landroid/content/Context;
+-
+-    filled-new-array {v3}, [Ljava/lang/Class;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+-
+-    move-result-object v3
+-
+-    sput-object v3, LE4/b;->o:Ljava/lang/reflect/Constructor;
+-
+-    const-string v3, "getMiuiLiteVersion"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    move-result-object v0
+-
+-    sput-object v0, LE4/b;->s:Ljava/lang/reflect/Method;
+-    :try_end_1
+-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    goto :goto_2
+-
+-    :goto_1
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    const-string v4, "static init(): Load Class Exception:"
+-
+-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    :goto_2
+-    sget-object v0, LE4/b;->n:Ldalvik/system/PathClassLoader;
+-
+-    if-eqz v0, :cond_1
+-
+-    :try_start_2
+-    const-string v3, "com.miui.performance.ComputilityLevelUtils"
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+-
+-    const-string v3, "initComputilityLevel"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    const-string v3, "getComputilityVersion"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    const-string v3, "getComputilityLevel"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    const-string v3, "getComputilityVersionV2"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    const-string v3, "getComputilityLevelV2"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-    :try_end_2
+-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+-
+-    goto :goto_3
+-
+-    :catch_1
+-    move-exception v0
+-
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    const-string v4, "static init: ComputilityLevel Load Class Exception:"
+-
+-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    :cond_1
+-    :goto_3
+-    :try_start_3
+-    sget-object v0, LE4/b;->m:Ljava/lang/Class;
+-
+-    const-string v3, "getMiuiMiddleVersion"
+-
+-    invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    move-result-object v0
+-
+-    sput-object v0, LE4/b;->t:Ljava/lang/reflect/Method;
+-    :try_end_3
+-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
+-
+-    goto :goto_4
+-
+-    :catch_2
+-    move-exception v0
+-
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    const-string v3, "static init(): Load MiuiMiddle Class Exception:"
+-
+-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    :goto_4
+-    sget-object v0, LE4/b;->m:Ljava/lang/Class;
+-
+-    if-nez v0, :cond_2
+-
+-    const-string v0, "static init(): MiuiBooster is not in this rom"
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    :cond_2
++    # AOSP has no MiuiBooster; keep original CPU/RAM fallback initialization.
+     return-void
+ .end method
+ 
+@@ -1534,74 +1338,9 @@
+ .end method
+ 
+ .method public static e()Ljava/lang/Object;
+-    .locals 3
+-
+-    sget-object v0, LE4/b;->p:Ljava/lang/Object;
+-
+-    if-nez v0, :cond_1
+-
+-    :try_start_0
+-    invoke-static {}, LE4/b;->a()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    if-eqz v0, :cond_0
+-
+-    sget-object v1, LE4/b;->o:Ljava/lang/reflect/Constructor;
+-
+-    if-eqz v1, :cond_0
+-
+-    filled-new-array {v0}, [Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    sput-object v0, LE4/b;->p:Ljava/lang/Object;
+-
+-    goto :goto_1
+-
+-    :catch_0
+-    move-exception v0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    new-instance v0, Ljava/lang/Exception;
+-
+-    const-string v1, "getAppContext fail"
+-
+-    invoke-direct {v0, v1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+-
+-    throw v0
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    :goto_0
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    const-string v2, "getPerf DeviceUtils(): newInstance Exception:"
+-
+-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    const-string v2, "DeviceUtils"
+-
+-    invoke-static {v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+-
+-    :cond_1
+-    :goto_1
+-    sget-object v0, LE4/b;->p:Ljava/lang/Object;
+-
++    .locals 1
++    # Optional MIUI performance service is not present on PixelOS.
++    const/4 v0, 0x0
+     return-object v0
+ .end method
+ 
+@@ -1626,74 +1365,9 @@
+ .end method
+ 
+ .method public static g()I
+-    .locals 4
+-
+-    sget v0, LE4/b;->k:I
+-
+-    const v1, 0x7fffffff
+-
+-    if-ne v0, v1, :cond_0
+-
+-    :try_start_0
+-    const-string v0, "miui.util.HardwareInfo"
+-
+-    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v0
+-
+-    const-string v1, "getTotalPhysicalMemory"
+-
+-    const/4 v2, 0x0
+-
+-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, v2, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Ljava/lang/Long;
+-
+-    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+-
+-    move-result-wide v0
+-
+-    const-wide/16 v2, 0x400
+-
+-    div-long/2addr v0, v2
+-
+-    div-long/2addr v0, v2
+-
+-    div-long/2addr v0, v2
+-
+-    long-to-int v0, v0
+-
+-    sput v0, LE4/b;->k:I
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    goto :goto_0
+-
+-    :catchall_0
+-    move-exception v0
+-
+-    const-string v1, "DeviceUtils"
+-
+-    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    const/4 v0, 0x0
+-
+-    sput v0, LE4/b;->k:I
+-
+-    :cond_0
+-    :goto_0
+-    sget v0, LE4/b;->k:I
+-
++    .locals 1
++    invoke-static {}, Lcom/miui/compat/AospCompat;->totalRamGiB()I
++    move-result v0
+     return v0
+ .end method
+ 
+@@ -1918,62 +1592,9 @@
+ .end method
+ 
+ .method public static k()Z
+-    .locals 4
+-
+-    sget-object v0, LE4/b;->c:Ljava/lang/Boolean;
+-
+-    if-nez v0, :cond_0
+-
++    .locals 1
++    # PixelOS is neither MIUI Lite nor MIUI Middle.
+     const/4 v0, 0x0
+-
+-    :try_start_0
+-    const-string v1, "miui.os.Build"
+-
+-    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v1
+-
+-    const-string v2, "IS_MIUI_LITE_VERSION"
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v1
+-
+-    check-cast v1, Ljava/lang/Boolean;
+-
+-    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+-
+-    sput-object v1, LE4/b;->c:Ljava/lang/Boolean;
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    goto :goto_0
+-
+-    :catchall_0
+-    move-exception v1
+-
+-    const-string v2, "DeviceUtils"
+-
+-    const-string v3, "isMiuiLiteRom failed"
+-
+-    invoke-static {v2, v3, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+-
+-    sput-object v0, LE4/b;->c:Ljava/lang/Boolean;
+-
+-    :cond_0
+-    :goto_0
+-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+-
+-    sget-object v1, LE4/b;->c:Ljava/lang/Boolean;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+     return v0
+ .end method
+ 
+@@ -2006,81 +1627,10 @@
+ .end method
+ 
+ .method public static m()Z
+-    .locals 4
+-
+-    sget v0, LE4/b;->e:I
+-
+-    const/4 v1, -0x2
+-
+-    if-ne v0, v1, :cond_1
+-
+-    const/4 v0, -0x1
+-
+-    :try_start_0
+-    sget-object v1, LE4/b;->t:Ljava/lang/reflect/Method;
+-
+-    invoke-static {}, LE4/b;->e()Ljava/lang/Object;
+-
+-    move-result-object v2
+-
+-    const/4 v3, 0x0
+-
+-    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_0
+-
+-    check-cast v1, Ljava/lang/Integer;
+-
+-    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+-
+-    move-result v1
+-
+-    sput v1, LE4/b;->e:I
+-
+-    goto :goto_1
+-
+-    :catch_0
+-    move-exception v1
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    sput v0, LE4/b;->e:I
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_1
+-
+-    :goto_0
+-    sput v0, LE4/b;->e:I
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    const-string v2, "getMiuiMiddleVersion failed , e:"
+-
+-    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    const-string v2, "DeviceUtils"
+-
+-    invoke-static {v1, v0, v2}, Lcom/xiaomi/accounts/a;->z(Ljava/lang/Exception;Ljava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    :cond_1
+-    :goto_1
+-    sget v0, LE4/b;->e:I
+-
+-    const/4 v1, 0x1
+-
+-    if-lt v0, v1, :cond_2
+-
+-    goto :goto_2
+-
+-    :cond_2
+-    const/4 v1, 0x0
+-
+-    :goto_2
+-    return v1
++    .locals 1
++    # PixelOS is neither MIUI Lite nor MIUI Middle.
++    const/4 v0, 0x0
++    return v0
+ .end method
+ 
+ .method public static n([Ljava/lang/String;Ljava/util/ArrayList;LE4/a;)LE4/a;
+--- a/smali_classes2/V3/g.smali
++++ b/smali_classes2/V3/g.smali
+@@ -34,7 +34,7 @@
+ 
+     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+-    invoke-static {v0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {v0}, Lcom/miui/compat/AospCompat;->xiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
+@@ -119,7 +119,7 @@
+ 
+     const-string v1, "ro.product.marketname"
+ 
+-    invoke-static {v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -725,7 +725,7 @@
+ 
+     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+-    invoke-static {v0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {v0}, Lcom/miui/compat/AospCompat;->xiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object v0
+ 
+--- a/smali_classes2/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
++++ b/smali_classes2/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
+@@ -789,7 +789,7 @@
+ 
+     const-string v1, "ro.product.mod_device"
+ 
+-    invoke-static {v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -829,7 +829,7 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_ALPHA_BUILD:Z
++    const/16 v1, 0x0
+ 
+     const-string v2, "null"
+ 
+@@ -842,7 +842,7 @@
+     goto :goto_1
+ 
+     :cond_1
+-    sget-boolean v1, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    const/16 v1, 0x0
+ 
+     if-eqz v1, :cond_2
+ 
+@@ -853,7 +853,7 @@
+     goto :goto_1
+ 
+     :cond_2
+-    sget-boolean v1, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/16 v1, 0x1
+ 
+     if-eqz v1, :cond_3
+ 
+@@ -916,7 +916,7 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    invoke-static {}, Lmiui/os/Build;->getRegion()Ljava/lang/String;
++    invoke-static {}, Lcom/miui/compat/AospCompat;->region()Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+--- a/smali_classes2/com/xiaomi/micloudsdk/request/utils/CloudUtils.smali
++++ b/smali_classes2/com/xiaomi/micloudsdk/request/utils/CloudUtils.smali
+@@ -97,7 +97,7 @@
+     .locals 0
+ 
+     .line 2
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {p0}, Lcom/miui/compat/AospCompat;->xiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
+--- a/smali_classes2/com/xiaomi/micloudsdk/utils/CloudUtils.smali
++++ b/smali_classes2/com/xiaomi/micloudsdk/utils/CloudUtils.smali
+@@ -190,7 +190,7 @@
+     .locals 0
+ 
+     .line 2
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {p0}, Lcom/miui/compat/AospCompat;->xiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
+--- a/smali_classes2/com/xiaomi/micloudsdk/utils/SystemUtils.smali
++++ b/smali_classes2/com/xiaomi/micloudsdk/utils/SystemUtils.smali
+@@ -33,7 +33,7 @@
+ 
+     const/4 v1, 0x0
+ 
+-    invoke-static {v0, v1}, Lmiui/cloud/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
+@@ -45,7 +45,7 @@
+ 
+     const-string v0, "ro.mi.os.version.name"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -97,7 +97,7 @@
+ 
+     const/4 v1, 0x0
+ 
+-    invoke-static {v0, v1}, Lmiui/cloud/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
+@@ -109,7 +109,7 @@
+ 
+     const-string v0, "ro.miui.ui.version.name"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -123,7 +123,7 @@
+ 
+     const-string v1, ""
+ 
+-    invoke-static {v0, v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -205,7 +205,7 @@
+ 
+     const-string v1, ""
+ 
+-    invoke-static {v0, v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+--- a/smali_classes2/org/slf4j/helpers/f.smali
++++ b/smali_classes2/org/slf4j/helpers/f.smali
+@@ -686,7 +686,7 @@
+     .locals 5
+ 
+     :try_start_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     const/high16 v1, 0x10000000
+ 
