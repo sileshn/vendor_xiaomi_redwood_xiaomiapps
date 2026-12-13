@@ -12,10 +12,21 @@ $(call inherit-product, $(XIAOMIAPPS_PATH)/common/common-vendor.mk)
 PRODUCT_COPY_FILES += \
     $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuisoundrecorder.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuisoundrecorder.xml
 
-# MIUI Gallery, MediaEditor and ExtraPhoto instead of Glimpse. Set
-# TARGET_USES_MIUI_GALLERY := true in the device tree before inheriting this
-# makefile. MIUIGalleryGlobal overrides Glimpse, so it is only replaced when
-# the flag is set.
+# Both flags default to true, set them to false in the device tree before
+# inheriting this makefile (or in the environment) to opt out.
+TARGET_USES_MIUI_CAMERA ?= true
+TARGET_USES_MIUI_GALLERY ?= true
+
+# The scanner opens the QR results of the MIUI Camera. Aperture has its own, so
+# it is only installed together with the MIUI Camera of redwood-miuicamera.
+ifeq ($(TARGET_USES_MIUI_CAMERA),true)
+PRODUCT_PACKAGES += \
+    MiuiScanner
+endif
+
+# MIUI Gallery, MediaEditor and ExtraPhoto instead of Glimpse.
+# MIUIGalleryGlobal overrides Glimpse, so it is only replaced when the flag is
+# true.
 ifeq ($(TARGET_USES_MIUI_GALLERY),true)
 PRODUCT_PACKAGES += \
     ExtraPhotoGlobal \

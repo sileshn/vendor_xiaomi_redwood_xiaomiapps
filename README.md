@@ -13,13 +13,19 @@ one by one.
 * Inherit it from `device.mk` in device tree:
 
   ```
-  # Xiaomi apps, use the MIUI Gallery instead of Glimpse
-  TARGET_USES_MIUI_GALLERY := true
+  # Xiaomi apps
   $(call inherit-product-if-exists, vendor/xiaomi/redwood-xiaomiapps/common.mk)
   ```
 
-  Leave the flag out to keep Glimpse, only the scanner and the recorder are
-  installed then.
+  Two flags choose what is installed, both default to `true`. Set one to
+  `false` before the inherit (or in the environment) to opt out:
+
+  * `TARGET_USES_MIUI_GALLERY`: the MIUI Gallery, MediaEditor and ExtraPhoto,
+    the Gallery replaces Glimpse. With `false`, Glimpse stays.
+  * `TARGET_USES_MIUI_CAMERA`: the same flag as in redwood-miuicamera. The
+    scanner is only installed with the MIUI Camera, Aperture has its own.
+
+  The sound recorder is always installed.
 
 ### Apps
 
@@ -31,18 +37,19 @@ one by one.
 | MiuiMediaEditor | `com.miui.mediaeditor` | nezha OS4.0.0.10.XPAMIXM, 2.10.43.0.4-global | `patches/MIMediaEditorGlobal/` |
 | ExtraPhotoGlobal | `com.miui.extraphoto` | nezha OS4.0.0.10.XPAMIXM, 2.2.1.0.1-global | `patches/MiuiExtraPhoto/` |
 
-The scanner opens the QR results of the camera, so the camera needs it.
-It is installed as an ordinary system app.
+The scanner opens the QR results of the MIUI Camera, so it is installed with
+`TARGET_USES_MIUI_CAMERA`, and not at all with Aperture. It is an ordinary
+system app.
 
 The sound recorder is a privileged app and replaces the Lineage Recorder. Its
 privapp allowlist is `configs/permissions/privapp-permissions-miuisoundrecorder.xml`
 and `common.mk` installs it, so add a new privileged permission there when the
 app starts requesting one.
 
-The Gallery, MediaEditor and ExtraPhoto are privileged apps. They are only
-installed when the device tree sets `TARGET_USES_MIUI_GALLERY := true` before it
+The Gallery, MediaEditor and ExtraPhoto are privileged apps. They are installed
+unless the device tree sets `TARGET_USES_MIUI_GALLERY := false` before it
 inherits `common.mk`, and then the Gallery replaces the Lineage Glimpse
-(`overrides` in its module). Without the flag the device keeps Glimpse and
+(`overrides` in its module). With the flag `false` the device keeps Glimpse and
 none of the three is built. Their privapp allowlist, default runtime
 permissions and hidden API allowlist are in `configs/` and installed by
 `common.mk` under the same flag. `extract-files.py` keeps the three out of the
