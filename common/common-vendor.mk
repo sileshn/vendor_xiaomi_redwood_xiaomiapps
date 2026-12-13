@@ -6,5 +6,8 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/xiaomi/redwood-xiaomiapps/common
 
 PRODUCT_PACKAGES += \
+    MiuiScanner \
+    ExtraPhotoGlobal \
+    MIUIGalleryGlobal \
     MIUISoundRecorder \
-    MiuiScanner
+    MiuiMediaEditor

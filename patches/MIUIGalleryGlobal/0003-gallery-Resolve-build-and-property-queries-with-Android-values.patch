@@ -1,0 +1,637 @@
+diff --git a/smali/com/market/sdk/MarketFeatures.smali b/smali/com/market/sdk/MarketFeatures.smali
+index 7b63196f0..79f24c70e 100644
+--- a/smali/com/market/sdk/MarketFeatures.smali
++++ b/smali/com/market/sdk/MarketFeatures.smali
+@@ -238,7 +238,7 @@
+ 
+     .line 43
+     :try_start_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz v0, :cond_2
+ 
+@@ -281,7 +281,7 @@
+ 
+     .line 46
+     :cond_2
+-    sget-boolean v0, Lmiui/os/Build;->IS_MIPAD:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-eqz v0, :cond_3
+ 
+diff --git a/smali_classes2/com/miui/gallery/activity/CleanerActivity.smali b/smali_classes2/com/miui/gallery/activity/CleanerActivity.smali
+index cabfec385..f681c4d42 100644
+--- a/smali_classes2/com/miui/gallery/activity/CleanerActivity.smali
++++ b/smali_classes2/com/miui/gallery/activity/CleanerActivity.smali
+@@ -108,7 +108,7 @@
+ 
+     .line 60
+     :goto_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez v0, :cond_1
+ 
+diff --git a/smali_classes2/com/miui/gallery/activity/CleanerPhotoPickActivity.smali b/smali_classes2/com/miui/gallery/activity/CleanerPhotoPickActivity.smali
+index b737007fa..3656babec 100644
+--- a/smali_classes2/com/miui/gallery/activity/CleanerPhotoPickActivity.smali
++++ b/smali_classes2/com/miui/gallery/activity/CleanerPhotoPickActivity.smali
+@@ -65,7 +65,7 @@
+ 
+     .line 125
+     :goto_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez v0, :cond_1
+ 
+diff --git a/smali_classes2/com/miui/gallery/activity/CloudFloatingWindowActivity.smali b/smali_classes2/com/miui/gallery/activity/CloudFloatingWindowActivity.smali
+index 9d548d81f..a68d059e5 100644
+--- a/smali_classes2/com/miui/gallery/activity/CloudFloatingWindowActivity.smali
++++ b/smali_classes2/com/miui/gallery/activity/CloudFloatingWindowActivity.smali
+@@ -55,7 +55,7 @@
+ 
+     .line 86
+     :goto_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez v0, :cond_1
+ 
+diff --git a/smali_classes2/com/miui/gallery/activity/FloatingWindowActivity.smali b/smali_classes2/com/miui/gallery/activity/FloatingWindowActivity.smali
+index 3fcfde84b..a129c22bc 100644
+--- a/smali_classes2/com/miui/gallery/activity/FloatingWindowActivity.smali
++++ b/smali_classes2/com/miui/gallery/activity/FloatingWindowActivity.smali
+@@ -55,7 +55,7 @@
+ 
+     .line 77
+     :goto_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez v0, :cond_1
+ 
+diff --git a/smali_classes2/com/miui/gallery/base/control/GalleryMiCloudConfig$CloudConfigUpdater$Companion.smali b/smali_classes2/com/miui/gallery/base/control/GalleryMiCloudConfig$CloudConfigUpdater$Companion.smali
+index fd4c74bf9..802bacbb0 100644
+--- a/smali_classes2/com/miui/gallery/base/control/GalleryMiCloudConfig$CloudConfigUpdater$Companion.smali
++++ b/smali_classes2/com/miui/gallery/base/control/GalleryMiCloudConfig$CloudConfigUpdater$Companion.smali
+@@ -427,7 +427,7 @@
+     .locals 3
+ 
+     .line 348
+-    sget-boolean p0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 p0, 0x1
+ 
+     if-eqz p0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/biz/story/StoryAlbumFragment.smali b/smali_classes2/com/miui/gallery/biz/story/StoryAlbumFragment.smali
+index 3bf95b8e2..59241d017 100644
+--- a/smali_classes2/com/miui/gallery/biz/story/StoryAlbumFragment.smali
++++ b/smali_classes2/com/miui/gallery/biz/story/StoryAlbumFragment.smali
+@@ -3412,7 +3412,7 @@
+ 
+     if-nez p3, :cond_5
+ 
+-    sget-boolean p3, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean p3, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-eqz p3, :cond_7
+ 
+diff --git a/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils$SecretAlbumUtils.smali b/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils$SecretAlbumUtils.smali
+index 64d330f76..4d8abfafc 100644
+--- a/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils$SecretAlbumUtils.smali
++++ b/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils$SecretAlbumUtils.smali
+@@ -2588,7 +2588,7 @@
+     .locals 3
+ 
+     .line 4052
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     const/4 v1, 0x0
+ 
+diff --git a/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils.smali b/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils.smali
+index 499b80695..c4227ceef 100644
+--- a/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils.smali
++++ b/smali_classes2/com/miui/gallery/cloud/utils/CloudUtils.smali
+@@ -12478,7 +12478,7 @@
+     .locals 3
+ 
+     .line 2822
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-nez v0, :cond_1
+ 
+diff --git a/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali b/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali
+index bbe3c90e2..cd36d77fc 100644
+--- a/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali
++++ b/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali
+@@ -88,7 +88,7 @@
+     .line 119
+     const-string/jumbo v0, "ro.product.marketname"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali b/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali
+index 2f0a05a17..2075b68c9 100644
+--- a/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali
++++ b/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali
+@@ -36,7 +36,7 @@
+     .line 40
+     const-string/jumbo v0, "ro.soc.model"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/miui/gallery/external/camera/AidlBGServiceClient.smali b/smali_classes2/com/miui/gallery/external/camera/AidlBGServiceClient.smali
+index b7a33aa40..ccfed2c89 100644
+--- a/smali_classes2/com/miui/gallery/external/camera/AidlBGServiceClient.smali
++++ b/smali_classes2/com/miui/gallery/external/camera/AidlBGServiceClient.smali
+@@ -169,7 +169,7 @@
+     .line 135
+     const-string/jumbo v0, "vendor.xiaomi.hardware.aidlbgservice.IBGService/default"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
++    invoke-static {v0}, Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/miui/gallery/gallerywidget/CustomWidgetProvider8_4.smali b/smali_classes2/com/miui/gallery/gallerywidget/CustomWidgetProvider8_4.smali
+index a399a4ff2..01280855e 100644
+--- a/smali_classes2/com/miui/gallery/gallerywidget/CustomWidgetProvider8_4.smali
++++ b/smali_classes2/com/miui/gallery/gallerywidget/CustomWidgetProvider8_4.smali
+@@ -46,7 +46,7 @@
+     invoke-super {p0, p1}, Lcom/miui/gallery/gallerywidget/CustomWidgetProviderBase;->onEnabled(Landroid/content/Context;)V
+ 
+     .line 28
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean p1, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez p1, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask.smali b/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask.smali
+index 25b9b30ed..bd79c173d 100644
+--- a/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask.smali
++++ b/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask.smali
+@@ -240,7 +240,7 @@
+     .locals 2
+ 
+     .line 111
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+@@ -306,7 +306,7 @@
+     if-gtz v0, :cond_1
+ 
+     .line 97
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask2.smali b/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask2.smali
+index b1f314c37..84abf93b4 100644
+--- a/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask2.smali
++++ b/smali_classes2/com/miui/gallery/provider/cloudmanager/CursorTask2.smali
+@@ -43,7 +43,7 @@
+     .locals 2
+ 
+     .line 127
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+@@ -384,7 +384,7 @@
+     if-gtz v0, :cond_1
+ 
+     .line 113
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/FileHandleRecorder.smali b/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/FileHandleRecorder.smali
+index 68cd28418..044ecdea3 100644
+--- a/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/FileHandleRecorder.smali
++++ b/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/FileHandleRecorder.smali
+@@ -361,7 +361,7 @@
+     .end annotation
+ 
+     .line 121
+-    sget-boolean p0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 p0, 0x1
+ 
+     if-eqz p0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/MediaFileHandleJob.smali b/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/MediaFileHandleJob.smali
+index 0073fce84..b59b6b375 100644
+--- a/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/MediaFileHandleJob.smali
++++ b/smali_classes2/com/miui/gallery/provider/cloudmanager/handleFile/MediaFileHandleJob.smali
+@@ -508,7 +508,7 @@
+     .locals 3
+ 
+     .line 713
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/provider/cloudmanager/method/cloud/GlobalBaseTask.smali b/smali_classes2/com/miui/gallery/provider/cloudmanager/method/cloud/GlobalBaseTask.smali
+index 93a8b33ca..da6366fbc 100644
+--- a/smali_classes2/com/miui/gallery/provider/cloudmanager/method/cloud/GlobalBaseTask.smali
++++ b/smali_classes2/com/miui/gallery/provider/cloudmanager/method/cloud/GlobalBaseTask.smali
+@@ -520,7 +520,7 @@
+     .locals 2
+ 
+     .line 127
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/provider/cloudmanager/remark/RemarkManager.smali b/smali_classes2/com/miui/gallery/provider/cloudmanager/remark/RemarkManager.smali
+index f5e9a1cd1..8ca5437a1 100644
+--- a/smali_classes2/com/miui/gallery/provider/cloudmanager/remark/RemarkManager.smali
++++ b/smali_classes2/com/miui/gallery/provider/cloudmanager/remark/RemarkManager.smali
+@@ -1123,7 +1123,7 @@
+     .locals 2
+ 
+     .line 514
+-    sget-boolean p0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 p0, 0x1
+ 
+     if-eqz p0, :cond_0
+ 
+diff --git a/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali b/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali
+index cf146076c..cdd1309f8 100644
+--- a/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali
++++ b/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali
+@@ -80,7 +80,7 @@
+     .line 146
+     const-string/jumbo v0, "ro.soc.model"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/miui/gallery/share/ShareToOthersPreference.smali b/smali_classes2/com/miui/gallery/share/ShareToOthersPreference.smali
+index b264374b3..833d9cf57 100644
+--- a/smali_classes2/com/miui/gallery/share/ShareToOthersPreference.smali
++++ b/smali_classes2/com/miui/gallery/share/ShareToOthersPreference.smali
+@@ -406,7 +406,7 @@
+     invoke-interface {v3, v4, v5}, Lmiuix/animation/ITouchStyle;->handleTouchOf(Landroid/view/View;[Lmiuix/animation/base/AnimConfig;)V
+ 
+     .line 59
+-    sget-boolean v3, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v3, 0x1
+ 
+     const/16 v5, 0x8
+ 
+diff --git a/smali_classes2/com/miui/gallery/trash/TrashManager.smali b/smali_classes2/com/miui/gallery/trash/TrashManager.smali
+index 8c82066db..9cc609f22 100644
+--- a/smali_classes2/com/miui/gallery/trash/TrashManager.smali
++++ b/smali_classes2/com/miui/gallery/trash/TrashManager.smali
+@@ -1088,7 +1088,7 @@
+     .locals 3
+ 
+     .line 315
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes3/com/miui/gallery/ui/AlbumDetailFragment.smali b/smali_classes3/com/miui/gallery/ui/AlbumDetailFragment.smali
+index 8989fe11c..ceed0bd03 100644
+--- a/smali_classes3/com/miui/gallery/ui/AlbumDetailFragment.smali
++++ b/smali_classes3/com/miui/gallery/ui/AlbumDetailFragment.smali
+@@ -628,7 +628,7 @@
+ 
+     if-eqz v1, :cond_1
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v1, 0x1
+ 
+     if-nez v1, :cond_1
+ 
+diff --git a/smali_classes3/com/miui/gallery/ui/HomePageFragment.smali b/smali_classes3/com/miui/gallery/ui/HomePageFragment.smali
+index 0da67ead7..c6cbd0e2d 100644
+--- a/smali_classes3/com/miui/gallery/ui/HomePageFragment.smali
++++ b/smali_classes3/com/miui/gallery/ui/HomePageFragment.smali
+@@ -1594,7 +1594,7 @@
+ 
+     if-nez p1, :cond_1
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean p1, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez p1, :cond_1
+ 
+diff --git a/smali_classes3/com/miui/gallery/ui/SyncManager.smali b/smali_classes3/com/miui/gallery/ui/SyncManager.smali
+index 32be10e4f..20fed7c00 100644
+--- a/smali_classes3/com/miui/gallery/ui/SyncManager.smali
++++ b/smali_classes3/com/miui/gallery/ui/SyncManager.smali
+@@ -417,7 +417,7 @@
+     move-result-object v0
+ 
+     .line 182
+-    sget-boolean v1, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v1, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz v1, :cond_0
+ 
+@@ -446,7 +446,7 @@
+ 
+     if-nez p0, :cond_0
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean p0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz p0, :cond_1
+ 
+@@ -488,7 +488,7 @@
+ 
+     if-nez p0, :cond_0
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean p0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz p0, :cond_1
+ 
+diff --git a/smali_classes3/com/miui/gallery/ui/photoPage/ocr/view/GuideViewAttacher.smali b/smali_classes3/com/miui/gallery/ui/photoPage/ocr/view/GuideViewAttacher.smali
+index edaa88269..124501ddc 100644
+--- a/smali_classes3/com/miui/gallery/ui/photoPage/ocr/view/GuideViewAttacher.smali
++++ b/smali_classes3/com/miui/gallery/ui/photoPage/ocr/view/GuideViewAttacher.smali
+@@ -90,7 +90,7 @@
+     .end annotation
+ 
+     .line 114
+-    sget-boolean p0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean p0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz p0, :cond_0
+ 
+diff --git a/smali_classes3/com/miui/gallery/ui/settingmain/SettingMainActivity.smali b/smali_classes3/com/miui/gallery/ui/settingmain/SettingMainActivity.smali
+index 23bf52b0f..cec32f076 100644
+--- a/smali_classes3/com/miui/gallery/ui/settingmain/SettingMainActivity.smali
++++ b/smali_classes3/com/miui/gallery/ui/settingmain/SettingMainActivity.smali
+@@ -136,7 +136,7 @@
+     .locals 1
+ 
+     .line 77
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes3/com/miui/gallery/util/FeatureUtil.smali b/smali_classes3/com/miui/gallery/util/FeatureUtil.smali
+index 4a60db266..0e3222ca9 100644
+--- a/smali_classes3/com/miui/gallery/util/FeatureUtil.smali
++++ b/smali_classes3/com/miui/gallery/util/FeatureUtil.smali
+@@ -218,7 +218,7 @@
+     .locals 2
+ 
+     .line 30
+-    sget-object v0, Lmiui/os/Build;->DEVICE:Ljava/lang/String;
++    sget-object v0, Landroid/os/Build;->DEVICE:Ljava/lang/String;
+ 
+     const-string v1, "elish"
+ 
+@@ -323,7 +323,7 @@
+     .locals 1
+ 
+     .line 49
+-    sget-boolean v0, Lmiui/os/Build;->IS_GLOBAL_BUILD:Z
++    const/16 v0, 0x1
+ 
+     xor-int/lit8 v0, v0, 0x1
+ 
+diff --git a/smali_classes3/com/miui/gallery/util/MiscUtil.smali b/smali_classes3/com/miui/gallery/util/MiscUtil.smali
+index b356ae97b..dec72d001 100644
+--- a/smali_classes3/com/miui/gallery/util/MiscUtil.smali
++++ b/smali_classes3/com/miui/gallery/util/MiscUtil.smali
+@@ -1002,7 +1002,7 @@
+ 
+     const-string v1, "0"
+ 
+-    invoke-static {v0, v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0, v1}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/com/miui/gallery/widget/EmptyPage.smali b/smali_classes3/com/miui/gallery/widget/EmptyPage.smali
+index f068cf522..d06bc0b22 100644
+--- a/smali_classes3/com/miui/gallery/widget/EmptyPage.smali
++++ b/smali_classes3/com/miui/gallery/widget/EmptyPage.smali
+@@ -361,7 +361,7 @@
+ 
+     if-nez p1, :cond_6
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    sget-boolean p1, Lmiuix/os/Build;->IS_TABLET:Z
+ 
+     if-nez p1, :cond_6
+ 
+diff --git a/smali_classes3/com/miui/mishare/MiShareDeviceModel.smali b/smali_classes3/com/miui/mishare/MiShareDeviceModel.smali
+index 7dbe989bc..ef771ad3c 100644
+--- a/smali_classes3/com/miui/mishare/MiShareDeviceModel.smali
++++ b/smali_classes3/com/miui/mishare/MiShareDeviceModel.smali
+@@ -14,7 +14,7 @@
+     .line 92
+     const-string v0, "odin"
+ 
+-    sget-object v1, Lmiui/os/Build;->DEVICE:Ljava/lang/String;
++    sget-object v1, Landroid/os/Build;->DEVICE:Ljava/lang/String;
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+diff --git a/smali_classes3/com/miui/mishare/app/util/MiShareGallerySettingsUtils.smali b/smali_classes3/com/miui/mishare/app/util/MiShareGallerySettingsUtils.smali
+index bdd2aed67..71a7e3271 100644
+--- a/smali_classes3/com/miui/mishare/app/util/MiShareGallerySettingsUtils.smali
++++ b/smali_classes3/com/miui/mishare/app/util/MiShareGallerySettingsUtils.smali
+@@ -214,7 +214,7 @@
+     .locals 2
+ 
+     .line 117
+-    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes3/com/miui/mishare/app/util/NearbyUtils.smali b/smali_classes3/com/miui/mishare/app/util/NearbyUtils.smali
+index 089001ff1..ac55639c1 100644
+--- a/smali_classes3/com/miui/mishare/app/util/NearbyUtils.smali
++++ b/smali_classes3/com/miui/mishare/app/util/NearbyUtils.smali
+@@ -129,7 +129,7 @@
+     .locals 1
+ 
+     .line 18
+-    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     if-eqz v0, :cond_0
+ 
+diff --git a/smali_classes3/com/miui/mishare/app/util/RegionUtil.smali b/smali_classes3/com/miui/mishare/app/util/RegionUtil.smali
+index de4becdb3..4cbf21fe2 100644
+--- a/smali_classes3/com/miui/mishare/app/util/RegionUtil.smali
++++ b/smali_classes3/com/miui/mishare/app/util/RegionUtil.smali
+@@ -43,7 +43,7 @@
+     .locals 2
+ 
+     .line 30
+-    invoke-static {}, Lmiui/os/Build;->getRegion()Ljava/lang/String;
++    invoke-static {}, Lcom/miui/settings/Settings;->getRegion()Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -60,7 +60,7 @@
+     .locals 3
+ 
+     .line 22
+-    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     const/4 v1, 0x1
+ 
+diff --git a/smali_classes3/com/miui/mishare/app/view/MiShareGalleryPresenter.smali b/smali_classes3/com/miui/mishare/app/view/MiShareGalleryPresenter.smali
+index 8a15099eb..8b53359d0 100644
+--- a/smali_classes3/com/miui/mishare/app/view/MiShareGalleryPresenter.smali
++++ b/smali_classes3/com/miui/mishare/app/view/MiShareGalleryPresenter.smali
+@@ -589,7 +589,7 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v1, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+diff --git a/smali_classes3/com/miui/os/Rom.smali b/smali_classes3/com/miui/os/Rom.smali
+index 666951924..44ee05e61 100644
+--- a/smali_classes3/com/miui/os/Rom.smali
++++ b/smali_classes3/com/miui/os/Rom.smali
+@@ -36,7 +36,7 @@
+     if-eqz v0, :cond_0
+ 
+     .line 11
+-    sget-boolean v3, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    const/16 v3, 0x0
+ 
+     if-eqz v3, :cond_0
+ 
+@@ -53,7 +53,7 @@
+     if-eqz v0, :cond_2
+ 
+     .line 12
+-    sget-boolean v3, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/16 v3, 0x1
+ 
+     if-eqz v3, :cond_1
+ 
+diff --git a/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali b/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
+index 215e17b71..24268d85b 100644
+--- a/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
++++ b/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
+@@ -495,7 +495,7 @@
+     .line 40
+     const-string/jumbo v1, "ro.product.mod_device"
+ 
+-    invoke-static {v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -545,7 +545,7 @@
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     .line 54
+-    sget-boolean v1, Lmiui/os/Build;->IS_ALPHA_BUILD:Z
++    const/16 v1, 0x0
+ 
+     const-string v2, "null"
+ 
+@@ -560,7 +560,7 @@
+ 
+     .line 56
+     :cond_1
+-    sget-boolean v1, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    const/16 v1, 0x0
+ 
+     if-eqz v1, :cond_2
+ 
+@@ -573,7 +573,7 @@
+ 
+     .line 58
+     :cond_2
+-    sget-boolean v1, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/16 v1, 0x1
+ 
+     if-eqz v1, :cond_3
+ 
+@@ -648,7 +648,7 @@
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     .line 82
+-    invoke-static {}, Lmiui/os/Build;->getRegion()Ljava/lang/String;
++    invoke-static {}, Lcom/miui/settings/Settings;->getRegion()Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+diff --git a/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali b/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali
+index 089d0324f..75f43806d 100644
+--- a/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali
++++ b/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali
+@@ -10,7 +10,7 @@
+     .line 42
+     const-string/jumbo v0, "ro.mi.os.version.name"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -47,7 +47,7 @@
+     .line 30
+     const-string/jumbo v0, "ro.miui.ui.version.name"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali b/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
+index 054594af9..dd83066aa 100644
+--- a/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
++++ b/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
+@@ -112,7 +112,7 @@
+     .line 169
+     const-string/jumbo v1, "ro.product.marketname"
+ 
+-    invoke-static {v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+diff --git a/smali_classes3/miui/cloud/util/BuildUtil.smali b/smali_classes3/miui/cloud/util/BuildUtil.smali
+index 74782ec6d..926281fdf 100644
+--- a/smali_classes3/miui/cloud/util/BuildUtil.smali
++++ b/smali_classes3/miui/cloud/util/BuildUtil.smali
+@@ -8,7 +8,7 @@
+     .locals 1
+ 
+     .line 23
+-    sget-boolean v0, Lmiui/os/Build;->IS_INTERNATIONAL_BUILD:Z
++    sget-boolean v0, Lmiuix/os/Build;->IS_INTERNATIONAL_BUILD:Z
+ 
+     return v0
+ .end method

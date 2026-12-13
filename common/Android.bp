@@ -3,6 +3,8 @@
 //
 
 soong_namespace {
+    imports: [
+    ],
 }
 
 android_app_import {
@@ -16,12 +18,45 @@ android_app_import {
 }
 
 android_app_import {
+    name: "ExtraPhotoGlobal",
+    owner: "xiaomi/redwood-xiaomiapps",
+    apk: ":merge_ExtraPhotoGlobal",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}
+
+android_app_import {
+    name: "MIUIGalleryGlobal",
+    owner: "xiaomi/redwood-xiaomiapps",
+    apk: ":merge_MIUIGalleryGlobal",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}
+
+android_app_import {
     name: "MIUISoundRecorder",
     owner: "xiaomi/redwood-xiaomiapps",
     apk: "proprietary/system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk",
     overrides: [
         "Recorder",
     ],
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}
+
+android_app_import {
+    name: "MiuiMediaEditor",
+    owner: "xiaomi/redwood-xiaomiapps",
+    apk: ":merge_MiuiMediaEditor",
     certificate: "platform",
     dex_preopt: {
         enabled: false,

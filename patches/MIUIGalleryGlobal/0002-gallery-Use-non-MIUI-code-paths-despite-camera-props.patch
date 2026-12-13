@@ -1,0 +1,46 @@
+diff --git a/smali/com/miui/core/SdkHelper.smali b/smali/com/miui/core/SdkHelper.smali
+index 4196deb2f..32cbd6339 100644
+--- a/smali/com/miui/core/SdkHelper.smali
++++ b/smali/com/miui/core/SdkHelper.smali
+@@ -11,10 +11,9 @@
+ .method static constructor <clinit>()V
+     .locals 1
+ 
+-    .line 4
+-    invoke-static {}, Lmiui/external/SdkHelper;->isMiuiSystem()Z
+-
+-    move-result v0
++    # PixelOS is not a MIUI framework even though camera compatibility
++    # properties (ro.miui.ui.version.code) are present on the device.
++    const/4 v0, 0x0
+ 
+     sput-boolean v0, Lcom/miui/core/SdkHelper;->IS_MIUI:Z
+ 
+diff --git a/smali_classes3/miui/external/SdkHelper.smali b/smali_classes3/miui/external/SdkHelper.smali
+index 552212127..a02dd1e34 100644
+--- a/smali_classes3/miui/external/SdkHelper.smali
++++ b/smali_classes3/miui/external/SdkHelper.smali
+@@ -61,20 +61,9 @@
+ .method public static isMiuiSystem()Z
+     .locals 2
+ 
+-    .line 27
+-    const-string/jumbo v0, "ro.miui.ui.version.code"
+-
+-    const-string v1, ""
+-
+-    invoke-static {v0, v1}, Lmiui/external/SdkHelper;->getSystemProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v0
+-
+-    xor-int/lit8 v0, v0, 0x1
++    # The MIUI properties kept on this device only serve camera
++    # compatibility; there is no MIUI framework to talk to.
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method

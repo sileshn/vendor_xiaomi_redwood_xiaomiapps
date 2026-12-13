@@ -7,3 +7,21 @@ mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiS
 
 # Sound Recorder, from the nezha dump too. Rebuilt in full, see extract-files.py
 mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|19a06c8bd37f76b0169c25bb622fe9782c426645
+
+# Where the Gallery apps come from: MediaEditor and ExtraPhoto are from the nezha dump too, the
+# Gallery is from the dada (Xiaomi 15) dump OS3.0.305.0.WOCEUXM because the nezha
+# Gallery has no code in its APK. Extract the sections one dump at a time, the
+# first one is the framework the nezha apps are rebuilt with:
+#   ./extract-files.py --no-cleanup --section 'Xiaomi apps*' /path/to/nezha-dump
+#   ./extract-files.py --no-cleanup --section 'Gallery apps - nezha' /path/to/nezha-dump
+#   ./extract-files.py --no-cleanup --section 'Gallery apps - dada' /path/to/dada-dump
+# The Gallery is pinned to the stock hash and the hash of the rebuilt APK, so it is only rebuilt
+# when the stock APK changes.
+
+# Gallery apps - nezha
+product/data-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk:system/priv-app/MiuiMediaEditor/MiuiMediaEditor.apk|e0b008690f99bf1adc4f1bd827065f00cf50ffc1|0b6799de349234191d1bc99fcc1d6958caf5cfb9
+product/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk:system/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk|0ed23543a692fe16a5cf3ea3e05f18a70bd492d4|9e224ddb01181e00c6a588c94fc9cdf7e87e2f54
+
+# Gallery apps - dada
+system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem.apk;EXTRACT_ONLY|a0ac9c308b7d1b7357d749cdcd2699c57990db30
+product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk|2d727b3bb24caa9ba763247a15c6b5e1815092fb|735293b1aa0e3b9dc96b76cbee6edb7cf174df2c

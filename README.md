@@ -23,6 +23,9 @@ one by one.
 | --- | --- | --- | --- |
 | MiuiScanner | `com.xiaomi.scanner` | nezha OS4.0.0.10.XPAMIXM, 13.2204.30 | `patches/MiuiScanner/` |
 | MIUISoundRecorder | `com.android.soundrecorder` | nezha OS4.0.0.10.XPAMIXM, ported from the renoir repo | `patches/MIUISoundRecorder/` |
+| MIUIGalleryGlobal | `com.miui.gallery` | dada OS3.0.305.0.WOCEUXM, 4.3.1.16-global | `patches/MIUIGalleryGlobal/` |
+| MiuiMediaEditor | `com.miui.mediaeditor` | nezha OS4.0.0.10.XPAMIXM, 2.10.43.0.4-global | `patches/MIMediaEditorGlobal/` |
+| ExtraPhotoGlobal | `com.miui.extraphoto` | nezha OS4.0.0.10.XPAMIXM, 2.2.1.0.1-global | `patches/MiuiExtraPhoto/` |
 
 The scanner opens the QR results of the camera, so the camera needs it.
 It is installed as an ordinary system app.
@@ -31,6 +34,38 @@ The sound recorder is a privileged app and replaces the Lineage Recorder. Its
 privapp allowlist is `configs/permissions/privapp-permissions-miuisoundrecorder.xml`
 and `common.mk` installs it, so add a new privileged permission there when the
 app starts requesting one.
+
+The Gallery, MediaEditor and ExtraPhoto are privileged apps. They do not replace
+a Lineage app, Google Photos stays. Their privapp allowlist, default runtime
+permissions and hidden API allowlist are in `configs/` and installed by
+`common.mk`. The Gallery comes from the dada dump, because the nezha Gallery
+has no code in its APK (its manifest has `hasCode="false"`), and is rebuilt
+against the dada `miuisystem.apk`. The MediaEditor is rebuilt in full against
+the nezha framework. ExtraPhoto keeps its stock resources and native libraries,
+only the dex files and the manifest come from the rebuild.
+
+The APKs of these three are not in the repo yet, extract them from the dumps,
+one section per dump, then commit the APKs and the generated
+`common/Android.bp` and `common/common-vendor.mk`:
+
+```
+./extract-files.py --no-cleanup --section 'Xiaomi apps*' /path/to/nezha-dump
+./extract-files.py --no-cleanup --section 'Gallery apps - nezha' /path/to/nezha-dump
+./extract-files.py --no-cleanup --section 'Gallery apps - dada' /path/to/dada-dump
+```
+
+The first command extracts the nezha `miuisystem-h4.apk`, which is not committed
+and is needed to rebuild the apps. The dada one comes with the dada section.
+
+If the generation of the makefiles complains about an APK of the other section,
+run that section first.
+
+The Gallery (110 MB), MediaEditor (257 MB) and ExtraPhoto (102 MB) are over the
+100 MB file limit of GitHub, so they are committed split in parts of 20 MB
+(`MIUIGalleryGlobal.apk.part00`, ...), like the camera of redwood-miuicamera.
+`extract-files.py` splits them, writes the genrule that joins the parts at build
+time (`merge_<App>`) next to them, points the generated `common/Android.bp` at
+it and keeps the joined APKs out of git with a `.gitignore` in each directory.
 
 ### Patched apps
 

@@ -1,0 +1,38 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 5a52cbfc8..cd2287b9b 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -107,9 +107,6 @@
+         <uses-native-library android:name="libanc_single_bokeh.so" android:required="false"/>
+         <uses-native-library android:name="libwa_cap_refocus.so" android:required="false"/>
+         <uses-native-library android:name="libneuron_runtime.so" android:required="false"/>
+-        <uses-library android:name="com.miui.rom" android:required="false"/>
+-        <uses-library android:name="com.miui.system" android:required="false"/>
+-        <uses-library android:name="micloud-sdk"/>
+         <uses-library android:name="miui-cameraopt" android:required="false"/>
+         <property android:name="android.view.PROPERTY_MIUI_SMOOTH_CORNER_ENABLED" android:value="true"/>
+         <meta-data android:name="required_permissions" android:value="@string/required_permissions"/>
+diff --git a/smali/com/market/sdk/AppstoreAppInfo.smali b/smali/com/market/sdk/AppstoreAppInfo.smali
+index ad5bbddd2..0e2199bf1 100644
+--- a/smali/com/market/sdk/AppstoreAppInfo.smali
++++ b/smali/com/market/sdk/AppstoreAppInfo.smali
+@@ -153,7 +153,8 @@
+     .locals 2
+ 
+     :try_start_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    # PixelOS has no miui.os.Build; treat this as a stable, non-development build.
++    const/16 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+@@ -166,7 +167,8 @@
+     goto :goto_0
+ 
+     :cond_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    # PixelOS has no miui.os.Build; treat this as a stable build.
++    const/16 v0, 0x1
+ 
+     if-eqz v0, :cond_1
+ 

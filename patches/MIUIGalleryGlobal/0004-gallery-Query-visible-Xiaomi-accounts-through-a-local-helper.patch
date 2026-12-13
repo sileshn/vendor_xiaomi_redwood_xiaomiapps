@@ -1,0 +1,60 @@
+diff --git a/smali/com/miui/account/AccountHelper.smali b/smali/com/miui/account/AccountHelper.smali
+index 2f8d0f6f3..7216cc9f3 100644
+--- a/smali/com/miui/account/AccountHelper.smali
++++ b/smali/com/miui/account/AccountHelper.smali
+@@ -5,12 +5,10 @@
+ 
+ # direct methods
+ .method public static getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+-    .locals 0
++    .locals 1
+ 
+-    .line 23
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    # There is no MIUI account service on PixelOS.
++    const/4 v0, 0x0
+ 
+-    move-result-object p0
+-
+-    return-object p0
++    return-object v0
+ .end method
+diff --git a/smali_classes3/com/xiaomi/micloudsdk/request/utils/CloudUtils.smali b/smali_classes3/com/xiaomi/micloudsdk/request/utils/CloudUtils.smali
+index 095b977ac..e2a815677 100644
+--- a/smali_classes3/com/xiaomi/micloudsdk/request/utils/CloudUtils.smali
++++ b/smali_classes3/com/xiaomi/micloudsdk/request/utils/CloudUtils.smali
+@@ -23,7 +23,7 @@
+     .locals 0
+ 
+     .line 72
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {p0}, Lcom/miui/account/AccountHelper;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
+diff --git a/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali b/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
+index dd83066aa..20e25ea35 100644
+--- a/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
++++ b/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
+@@ -55,7 +55,7 @@
+     .locals 0
+ 
+     .line 147
+-    invoke-static {p1}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {p1}, Lcom/miui/account/AccountHelper;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
+diff --git a/smali_classes3/miui/cloud/sync/MiCloudStatusInfo.smali b/smali_classes3/miui/cloud/sync/MiCloudStatusInfo.smali
+index b9ce0874d..b8583ec05 100644
+--- a/smali_classes3/miui/cloud/sync/MiCloudStatusInfo.smali
++++ b/smali_classes3/miui/cloud/sync/MiCloudStatusInfo.smali
+@@ -42,7 +42,7 @@
+     move-result-object v0
+ 
+     .line 159
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    invoke-static {p0}, Lcom/miui/account/AccountHelper;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+ 
+     move-result-object p0
+ 
