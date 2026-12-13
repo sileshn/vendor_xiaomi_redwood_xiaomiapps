@@ -6,4 +6,4 @@ system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem-h4.apk
 mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiScanner.apk|e2f1d2cd0e5d70eb62c80f0db07cbdb7b1715929|7adcc692ab120cdd68459137508d22e2bf59f80c
 
 # Sound Recorder, from the nezha dump too. Rebuilt in full, see extract-files.py
-mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|23a5702a08f7fccc431f22390cb680287f66c196
+mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|19a06c8bd37f76b0169c25bb622fe9782c426645
