@@ -1,0 +1,6 @@
+# Xiaomi apps - extract from nezha OS4.0.0.10.XPAMIXM, see README.md
+# miuisystem.apk is only needed to rebuild the patched apps and is never installed.
+system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem-h4.apk;EXTRACT_ONLY|a7533ba387b304a14bd4c76bfa0369d8ee6d405a
+
+# Scanner, the camera hands QR results to it
+mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiScanner.apk|e2f1d2cd0e5d70eb62c80f0db07cbdb7b1715929|7adcc692ab120cdd68459137508d22e2bf59f80c
