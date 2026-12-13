@@ -7,7 +7,4 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_PACKAGES += \
     MiuiScanner \
-    ExtraPhotoGlobal \
-    MIUIGalleryGlobal \
-    MIUISoundRecorder \
-    MiuiMediaEditor
+    MIUISoundRecorder

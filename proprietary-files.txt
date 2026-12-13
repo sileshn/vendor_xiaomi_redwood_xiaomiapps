@@ -24,4 +24,4 @@ product/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk:system/priv-app/ExtraPhotoGlo
 
 # Gallery apps - dada
 system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem.apk;EXTRACT_ONLY|a0ac9c308b7d1b7357d749cdcd2699c57990db30
-product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk|2d727b3bb24caa9ba763247a15c6b5e1815092fb|735293b1aa0e3b9dc96b76cbee6edb7cf174df2c
+product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk;OVERRIDES=Glimpse|2d727b3bb24caa9ba763247a15c6b5e1815092fb|735293b1aa0e3b9dc96b76cbee6edb7cf174df2c

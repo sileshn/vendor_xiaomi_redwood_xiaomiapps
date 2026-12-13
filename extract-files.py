@@ -93,6 +93,38 @@ def write_parts_bp(path: str) -> bool:
     return True
 
 
+# Installed by common.mk only with TARGET_USES_MIUI_GALLERY := true, so they are
+# taken out of the generated common-vendor.mk
+GALLERY_PACKAGES = ('MIUIGalleryGlobal', 'MiuiMediaEditor', 'ExtraPhotoGlobal')
+
+
+def drop_packages(content: str, names) -> str:
+    out = []
+    block = []
+    in_block = False
+    for line in content.splitlines():
+        if line.startswith('PRODUCT_PACKAGES += \\'):
+            in_block = True
+            block = []
+            continue
+        if in_block and line.startswith('    '):
+            block.append(line.strip().rstrip('\\').strip())
+            continue
+        if in_block:
+            in_block = False
+            kept = [n for n in block if n not in names]
+            if kept:
+                out.append('PRODUCT_PACKAGES += \\')
+                out.append(' \\\n'.join(f'    {n}' for n in kept))
+        out.append(line)
+    if in_block:
+        kept = [n for n in block if n not in names]
+        if kept:
+            out.append('PRODUCT_PACKAGES += \\')
+            out.append(' \\\n'.join(f'    {n}' for n in kept))
+    return '\n'.join(out) + '\n'
+
+
 def edit_file(path: str, edit):
     if not os.path.exists(path):
         return
@@ -218,6 +250,11 @@ if __name__ == '__main__':
 
     utils = ExtractUtils.device(module)
     utils.run()
+
+    edit_file(
+        os.path.join(COMMON_DIR, 'common-vendor.mk'),
+        lambda c: drop_packages(c, GALLERY_PACKAGES),
+    )
 
     # The framework is only needed to rebuild the apps, keep it out of git
     if os.path.exists(MIUI_FRAMEWORK):

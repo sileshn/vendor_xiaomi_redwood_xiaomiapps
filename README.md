@@ -13,9 +13,13 @@ one by one.
 * Inherit it from `device.mk` in device tree:
 
   ```
-  # Xiaomi apps
+  # Xiaomi apps, use the MIUI Gallery instead of Glimpse
+  TARGET_USES_MIUI_GALLERY := true
   $(call inherit-product-if-exists, vendor/xiaomi/redwood-xiaomiapps/common.mk)
   ```
+
+  Leave the flag out to keep Glimpse, only the scanner and the recorder are
+  installed then.
 
 ### Apps
 
@@ -35,10 +39,14 @@ privapp allowlist is `configs/permissions/privapp-permissions-miuisoundrecorder.
 and `common.mk` installs it, so add a new privileged permission there when the
 app starts requesting one.
 
-The Gallery, MediaEditor and ExtraPhoto are privileged apps. They do not replace
-a Lineage app, Google Photos stays. Their privapp allowlist, default runtime
+The Gallery, MediaEditor and ExtraPhoto are privileged apps. They are only
+installed when the device tree sets `TARGET_USES_MIUI_GALLERY := true` before it
+inherits `common.mk`, and then the Gallery replaces the Lineage Glimpse
+(`overrides` in its module). Without the flag the device keeps Glimpse and
+none of the three is built. Their privapp allowlist, default runtime
 permissions and hidden API allowlist are in `configs/` and installed by
-`common.mk`. The Gallery comes from the dada dump, because the nezha Gallery
+`common.mk` under the same flag. `extract-files.py` keeps the three out of the
+generated `common/common-vendor.mk` for this reason. The Gallery comes from the dada dump, because the nezha Gallery
 has no code in its APK (its manifest has `hasCode="false"`), and is rebuilt
 against the dada `miuisystem.apk`. The MediaEditor is rebuilt in full against
 the nezha framework. ExtraPhoto keeps its stock resources and native libraries,

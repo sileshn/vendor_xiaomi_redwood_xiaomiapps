@@ -32,6 +32,9 @@ android_app_import {
     name: "MIUIGalleryGlobal",
     owner: "xiaomi/redwood-xiaomiapps",
     apk: ":merge_MIUIGalleryGlobal",
+    overrides: [
+        "Glimpse",
+    ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
