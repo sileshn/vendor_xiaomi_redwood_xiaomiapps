@@ -17,13 +17,13 @@ one by one.
   $(call inherit-product-if-exists, vendor/xiaomi/redwood-xiaomiapps/common.mk)
   ```
 
-  Two flags choose what is installed, both default to `true`. Set one to
-  `false` before the inherit (or in the environment) to opt out:
+  `TARGET_USES_MIUI_GALLERY` chooses what is installed, it defaults to
+  `true`. Set it to `false` before the inherit (or in the environment) to opt
+  out. It installs the MIUI Gallery, MediaEditor and ExtraPhoto, the Gallery
+  replaces Glimpse. With `false`, Glimpse stays.
 
-  * `TARGET_USES_MIUI_GALLERY`: the MIUI Gallery, MediaEditor and ExtraPhoto,
-    the Gallery replaces Glimpse. With `false`, Glimpse stays.
-  * `TARGET_USES_MIUI_CAMERA`: the same flag as in redwood-miuicamera. The
-    scanner is only installed with the MIUI Camera, Aperture has its own.
+  The scanner follows the camera that redwood-miuicamera picks, see below.
+  Inherit redwood-miuicamera before this repo.
 
   The sound recorder is always installed.
 
@@ -37,9 +37,11 @@ one by one.
 | MiuiMediaEditor | `com.miui.mediaeditor` | nezha OS4.0.0.10.XPAMIXM, 2.10.43.0.4-global | `patches/MIMediaEditorGlobal/` |
 | ExtraPhotoGlobal | `com.miui.extraphoto` | nezha OS4.0.0.10.XPAMIXM, 2.2.1.0.1-global | `patches/MiuiExtraPhoto/` |
 
-The scanner opens the QR results of the MIUI Camera, so it is installed with
-`TARGET_USES_MIUI_CAMERA`, and not at all with Aperture. It is an ordinary
-system app.
+The scanner opens the QR results of the MIUI Camera, so it is installed only
+with the Nezha or the Hongkong camera of redwood-miuicamera (the camera the
+`TARGET_USES_NEZHA_CAMERA` or `TARGET_USES_HONGKONG_CAMERA` flag picks, the
+Hongkong camera by default). It is not installed with the Redwood camera or
+Aperture, which have their own. It is an ordinary system app.
 
 The sound recorder is a privileged app and replaces the Lineage Recorder. Its
 privapp allowlist is `configs/permissions/privapp-permissions-miuisoundrecorder.xml`

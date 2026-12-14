@@ -12,14 +12,15 @@ $(call inherit-product, $(XIAOMIAPPS_PATH)/common/common-vendor.mk)
 PRODUCT_COPY_FILES += \
     $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuisoundrecorder.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuisoundrecorder.xml
 
-# Both flags default to true, set them to false in the device tree before
+# The flag defaults to true, set it to false in the device tree before
 # inheriting this makefile (or in the environment) to opt out.
-TARGET_USES_MIUI_CAMERA ?= true
 TARGET_USES_MIUI_GALLERY ?= true
 
-# The scanner opens the QR results of the MIUI Camera. Aperture has its own, so
-# it is only installed together with the MIUI Camera of redwood-miuicamera.
-ifeq ($(TARGET_USES_MIUI_CAMERA),true)
+# The scanner opens the QR results of the Nezha and Hongkong cameras of
+# redwood-miuicamera. Aperture and the Redwood camera have their own, so it is
+# only installed with those two. MIUICAM_CAMERA is the camera that makefile
+# picked, so inherit redwood-miuicamera before this one.
+ifneq ($(filter nezha hongkong,$(MIUICAM_CAMERA)),)
 PRODUCT_PACKAGES += \
     MiuiScanner
 endif
