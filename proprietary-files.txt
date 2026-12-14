@@ -13,6 +13,7 @@ mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTarg
 # Gallery has no code in its APK. Extract the sections one dump at a time, the
 # first one is the framework the nezha apps are rebuilt with:
 #   ./extract-files.py --no-cleanup --section 'Xiaomi apps*' /path/to/nezha-dump
+#   ./extract-files.py --no-cleanup --section 'Sound Recorder*' /path/to/nezha-dump
 #   ./extract-files.py --no-cleanup --section 'Gallery apps - nezha' /path/to/nezha-dump
 #   ./extract-files.py --no-cleanup --section 'Gallery apps - dada' /path/to/dada-dump
 # The Gallery is pinned to the stock hash and the hash of the rebuilt APK, so it is only rebuilt

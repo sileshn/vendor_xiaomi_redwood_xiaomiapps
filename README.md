@@ -65,6 +65,7 @@ one section per dump, then commit the APKs and the generated
 
 ```
 ./extract-files.py --no-cleanup --section 'Xiaomi apps*' /path/to/nezha-dump
+./extract-files.py --no-cleanup --section 'Sound Recorder*' /path/to/nezha-dump
 ./extract-files.py --no-cleanup --section 'Gallery apps - nezha' /path/to/nezha-dump
 ./extract-files.py --no-cleanup --section 'Gallery apps - dada' /path/to/dada-dump
 ```
