@@ -6,7 +6,7 @@ system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem-h4.apk
 mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiScanner.apk|e2f1d2cd0e5d70eb62c80f0db07cbdb7b1715929|7adcc692ab120cdd68459137508d22e2bf59f80c
 
 # Sound Recorder, from the nezha dump too. Rebuilt in full, see extract-files.py
-mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20
+mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|aaca124fee370bc98274846b88d24bf9aa9e9831
 
 # Where the Gallery apps come from: MediaEditor and ExtraPhoto are from the nezha dump too, the
 # Gallery is from the dada (Xiaomi 15) dump OS3.0.305.0.WOCEUXM because the nezha
@@ -25,4 +25,4 @@ product/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk:system/priv-app/ExtraPhotoGlo
 
 # Gallery apps - dada
 system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem.apk;EXTRACT_ONLY|a0ac9c308b7d1b7357d749cdcd2699c57990db30
-product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk;OVERRIDES=Glimpse|2d727b3bb24caa9ba763247a15c6b5e1815092fb
+product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk;OVERRIDES=Glimpse|2d727b3bb24caa9ba763247a15c6b5e1815092fb|95dffb9e08e4380dadd951b72b5963d89a98cb86
