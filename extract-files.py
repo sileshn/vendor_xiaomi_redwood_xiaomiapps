@@ -94,9 +94,10 @@ def write_parts_bp(path: str) -> bool:
 
 
 # Installed by common.mk only with TARGET_USES_MIUI_GALLERY (the three Gallery
-# apps) or TARGET_USES_MIUI_CAMERA (the scanner), so they are taken out of the
-# generated common-vendor.mk
+# apps), TARGET_USES_MIUI_SOUNDRECORDER (the recorder) or the camera (the
+# scanner), so they are taken out of the generated common-vendor.mk
 GALLERY_PACKAGES = ('MIUIGalleryGlobal', 'MiuiMediaEditor', 'ExtraPhotoGlobal')
+RECORDER_PACKAGES = ('MIUISoundRecorder',)
 SCANNER_PACKAGES = ('MiuiScanner',)
 
 
@@ -255,7 +256,9 @@ if __name__ == '__main__':
 
     edit_file(
         os.path.join(COMMON_DIR, 'common-vendor.mk'),
-        lambda c: drop_packages(c, GALLERY_PACKAGES + SCANNER_PACKAGES),
+        lambda c: drop_packages(
+            c, GALLERY_PACKAGES + SCANNER_PACKAGES + RECORDER_PACKAGES
+        ),
     )
 
     # The framework is only needed to rebuild the apps, keep it out of git

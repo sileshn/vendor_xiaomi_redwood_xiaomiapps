@@ -8,9 +8,10 @@ XIAOMIAPPS_PATH := vendor/xiaomi/redwood-xiaomiapps
 # Inherit from the proprietary version
 $(call inherit-product, $(XIAOMIAPPS_PATH)/common/common-vendor.mk)
 
-# Permissions
-PRODUCT_COPY_FILES += \
-    $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuisoundrecorder.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuisoundrecorder.xml
+# The flag defaults to true, set it to false in the device tree before
+# inheriting this makefile (or in the environment) to keep the Lineage
+# Recorder instead of the MIUI Sound Recorder.
+TARGET_USES_MIUI_SOUNDRECORDER ?= true
 
 # The flag defaults to true, set it to false in the device tree before
 # inheriting this makefile (or in the environment) to opt out.
@@ -45,4 +46,16 @@ PRODUCT_COPY_FILES += \
 # Hidden API allowlist
 PRODUCT_COPY_FILES += \
     $(XIAOMIAPPS_PATH)/configs/sysconfig/miuigallery-hiddenapi-package-allowlist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/miuigallery-hiddenapi-package-allowlist.xml
+endif
+
+# MIUI Sound Recorder instead of the Lineage Recorder.
+# MIUISoundRecorder overrides Recorder, so it only replaces it when the flag is
+# true.
+ifeq ($(TARGET_USES_MIUI_SOUNDRECORDER),true)
+PRODUCT_PACKAGES += \
+    MIUISoundRecorder
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuisoundrecorder.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuisoundrecorder.xml
 endif

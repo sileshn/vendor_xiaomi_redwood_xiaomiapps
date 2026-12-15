@@ -25,7 +25,10 @@ one by one.
   The scanner follows the camera that redwood-miuicamera picks, see below.
   Inherit redwood-miuicamera before this repo.
 
-  The sound recorder is always installed.
+  `TARGET_USES_MIUI_SOUNDRECORDER` installs the MIUI Sound Recorder, it
+  defaults to `true`. Set it to `false` before the inherit (or in the
+  environment) to opt out. The recorder replaces the Lineage Recorder, which
+  stays with `false`.
 
 ### Apps
 
@@ -43,9 +46,10 @@ with the Nezha or the Hongkong camera of redwood-miuicamera (the camera the
 Hongkong camera by default). It is not installed with the Redwood camera or
 Aperture, which have their own. It is an ordinary system app.
 
-The sound recorder is a privileged app and replaces the Lineage Recorder. Its
-privapp allowlist is `configs/permissions/privapp-permissions-miuisoundrecorder.xml`
-and `common.mk` installs it, so add a new privileged permission there when the
+The sound recorder is a privileged app and replaces the Lineage Recorder when
+`TARGET_USES_MIUI_SOUNDRECORDER` is `true` (the default). Its privapp allowlist is
+`configs/permissions/privapp-permissions-miuisoundrecorder.xml` and `common.mk`
+installs it under the same flag, so add a new privileged permission there when the
 app starts requesting one.
 
 The Gallery, MediaEditor and ExtraPhoto are privileged apps. They are installed
