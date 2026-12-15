@@ -10,25 +10,41 @@ one by one.
 ### How to use?
 
 * Clone this repo to `vendor/xiaomi/redwood-xiaomiapps`
-* Inherit it from `device.mk` in device tree:
+* Inherit it from `device.mk` in device tree, after redwood-miuicamera:
 
   ```
+  # Camera
+  $(call inherit-product-if-exists, vendor/xiaomi/redwood-miuicamera/common.mk)
+
   # Xiaomi apps
   $(call inherit-product-if-exists, vendor/xiaomi/redwood-xiaomiapps/common.mk)
   ```
 
-  `TARGET_USES_MIUI_GALLERY` chooses what is installed, it defaults to
-  `false`. Set it to `true` before the inherit (or in the environment) to
-  install the MIUI Gallery, MediaEditor and ExtraPhoto, the Gallery replaces
-  Glimpse. With `false`, Glimpse stays.
+  That is all the device tree needs. No flag has to be set there, every flag
+  has a default that is set in the makefile of the repo that owns it, so a
+  device tree without any `TARGET_USES_*` line gets the defaults below.
+  redwood-miuicamera goes first because the scanner follows the camera it
+  picks (`MIUICAM_CAMERA`).
 
-  The scanner follows the camera that redwood-miuicamera picks, see below.
-  Inherit redwood-miuicamera before this repo.
+### Flags
 
-  `TARGET_USES_MIUI_SOUNDRECORDER` installs the MIUI Sound Recorder, it
-  defaults to `true`. Set it to `false` before the inherit (or in the
-  environment) to opt out. The recorder replaces the Lineage Recorder, which
-  stays with `false`.
+| Flag | Default | Effect |
+| --- | --- | --- |
+| `TARGET_USES_MIUI_GALLERY` | `false` | `true` installs the MIUI Gallery, MediaEditor and ExtraPhoto, the Gallery replaces Glimpse. With `false`, Glimpse stays |
+| `TARGET_USES_MIUI_SOUNDRECORDER` | `true` | `true` installs the MIUI Sound Recorder, it replaces the Lineage Recorder. With `false`, the Lineage Recorder stays |
+
+The scanner has no flag of its own, it is installed with the Nezha and
+Hongkong cameras of redwood-miuicamera, see below. The camera flags
+(`TARGET_USES_MIUI_CAMERA`, `TARGET_USES_REDWOOD_CAMERA`,
+`TARGET_USES_NEZHA_CAMERA` and `TARGET_USES_HONGKONG_CAMERA`) are described in
+the README of redwood-miuicamera, the Hongkong camera is the default.
+
+To use another value, set the flag before the inherit in `device.mk`, or in
+the environment of one build, for example
+`TARGET_USES_MIUI_GALLERY=true m bacon`. The flags use `?=`, so a value set
+before the inherit or in the environment wins over the default. The flags of
+this table are shown in the banner at the start of a build (the soong banner
+patch lists them), a flag that no makefile defined is not shown.
 
 ### Apps
 
