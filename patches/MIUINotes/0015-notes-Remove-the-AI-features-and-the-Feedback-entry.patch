@@ -1,0 +1,32 @@
+--- a/res/xml/preferences_settings.xml
++++ b/res/xml/preferences_settings.xml
+@@ -28,7 +28,6 @@
+     <PreferenceCategory android:title="@string/settings_category_other_settings">
+         <Preference android:title="@string/settings_privacy_settings" android:key="pref_privacy_settings" />
+         <Preference android:title="@string/settings_user_agreement" android:key="pref_user_agreement" />
+-        <Preference android:title="@string/settings_feedback" android:key="pref_feedback" />
+     </PreferenceCategory>
+     <com.miui.notes.notesui.feature.note.presentation.settings.FooterBrandPreference android:persistent="false" android:layout="@layout/preference_footer_brand" android:selectable="false" android:key="pref_footer_brand" />
+ </PreferenceScreen>
+--- a/smali_classes2/ih/f.smali
++++ b/smali_classes2/ih/f.smali
+@@ -95,17 +95,8 @@
+ .method public final a()Z
+     .locals 0
+ 
+-    iget-object p0, p0, Lih/f;->e:Lru/o;
+-
+-    invoke-virtual {p0}, Lru/o;->getValue()Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/lang/Boolean;
+-
+-    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+-
+-    move-result p0
++    # Always report a lite device so the AI features stay hidden
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method

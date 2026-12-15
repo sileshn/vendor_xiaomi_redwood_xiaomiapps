@@ -1,0 +1,90 @@
+--- a/res/layout/activity_storage_info.xml
++++ b/res/layout/activity_storage_info.xml
+@@ -50,6 +50,6 @@
+                 </LinearLayout>
+             </LinearLayout>
+         </LinearLayout>
+-        <Button android:textColor="@color/text_color_secondary" android:gravity="center" android:id="@id/clean_btn" android:background="@drawable/add_private_bg" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="20.0dp" android:layout_marginBottom="10.0dp" android:text="@string/phone_storage_clean" android:layout_marginStart="22.0dp" android:layout_marginEnd="22.0dp" />
++        <Button android:visibility="gone" android:textColor="@color/text_color_secondary" android:gravity="center" android:id="@id/clean_btn" android:background="@drawable/add_private_bg" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginTop="20.0dp" android:layout_marginBottom="10.0dp" android:text="@string/phone_storage_clean" android:layout_marginStart="22.0dp" android:layout_marginEnd="22.0dp" />
+     </LinearLayout>
+ </ScrollView>
+--- a/res/menu/main_action_menu.xml
++++ b/res/menu/main_action_menu.xml
+@@ -19,7 +19,6 @@
+     </item>
+     <item android:id="@id/menu_item_midrop" android:title="@string/menu_item_midrop" />
+     <item android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+-    <item android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+     <item android:id="@id/immid_refresh" android:title="@string/operation_refresh" />
+     <item android:id="@id/immid_settings" android:title="@string/settings" />
+ </menu>
+--- a/res/menu/main_action_menu_navigation.xml
++++ b/res/menu/main_action_menu_navigation.xml
+@@ -6,7 +6,6 @@
+         <item android:id="@id/menu_item_trash" android:title="@string/menu_item_trash" />
+         <item android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+         <item android:id="@id/manage_cloud_space" android:title="@string/manage_cloud_space" />
+-        <item android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:id="@id/immid_settings" android:title="@string/settings" />
+         <item android:id="@id/pic_to_pdf" android:visible="false" android:title="@string/operation_pic_to_pdf" />
+     </group>
+--- a/res/menu/main_action_menu_navigation_exclude_midrive.xml
++++ b/res/menu/main_action_menu_navigation_exclude_midrive.xml
+@@ -6,7 +6,6 @@
+         <item android:id="@id/menu_item_trash" android:title="@string/menu_item_trash" />
+         <item android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+         <item android:id="@id/manage_cloud_space" android:visible="false" android:title="@string/manage_cloud_space" />
+-        <item android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:id="@id/immid_settings" android:title="@string/settings" />
+         <item android:id="@id/pic_to_pdf" android:visible="false" android:title="@string/operation_pic_to_pdf" />
+     </group>
+--- a/res/menu/main_action_menu_navigation_exclude_midrive_and_trash.xml
++++ b/res/menu/main_action_menu_navigation_exclude_midrive_and_trash.xml
+@@ -7,7 +7,6 @@
+         <item android:id="@id/immid_ftp" android:title="@string/menu_item_ftp" />
+         <item android:id="@id/menu_item_trash" android:visible="false" android:title="@string/menu_item_trash" />
+         <item android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+-        <item android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:id="@id/immid_settings" android:title="@string/settings" />
+         <item android:id="@id/pic_to_pdf" android:visible="false" android:title="@string/operation_pic_to_pdf" />
+     </group>
+--- a/res/menu/main_action_menu_navigation_exclude_trash.xml
++++ b/res/menu/main_action_menu_navigation_exclude_trash.xml
+@@ -7,7 +7,6 @@
+         <item android:id="@id/immid_ftp" android:title="@string/menu_item_ftp" />
+         <item android:id="@id/menu_item_trash" android:visible="false" android:title="@string/menu_item_trash" />
+         <item android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+-        <item android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:id="@id/immid_settings" android:title="@string/settings" />
+         <item android:id="@id/pic_to_pdf" android:visible="false" android:title="@string/operation_pic_to_pdf" />
+     </group>
+--- a/res/menu/main_action_menu_navigation_not_enable.xml
++++ b/res/menu/main_action_menu_navigation_not_enable.xml
+@@ -7,7 +7,6 @@
+         <item android:enabled="false" android:id="@id/immid_ftp" android:title="@string/menu_item_ftp" />
+         <item android:enabled="false" android:id="@id/menu_item_trash" android:title="@string/menu_item_trash" />
+         <item android:enabled="false" android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+-        <item android:enabled="false" android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:enabled="false" android:id="@id/immid_settings" android:title="@string/settings" />
+         <item android:id="@id/pic_to_pdf" android:visible="false" android:title="@string/operation_pic_to_pdf" />
+     </group>
+--- a/res/menu/main_action_menu_navigation_not_enable_exclude_trash.xml
++++ b/res/menu/main_action_menu_navigation_not_enable_exclude_trash.xml
+@@ -6,7 +6,6 @@
+         <item android:id="@id/cloud_recycle_bin" android:visible="false" android:title="@string/cloud_recently_deleted" />
+         <item android:enabled="false" android:id="@id/immid_ftp" android:title="@string/menu_item_ftp" />
+         <item android:enabled="false" android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+-        <item android:enabled="false" android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:enabled="false" android:id="@id/immid_settings" android:title="@string/settings" />
+         <item android:id="@id/pic_to_pdf" android:visible="false" android:title="@string/operation_pic_to_pdf" />
+     </group>
+--- a/res/menu/main_action_menu_new.xml
++++ b/res/menu/main_action_menu_new.xml
+@@ -11,7 +11,6 @@
+         <item android:id="@id/menu_item_midrop" android:title="@string/menu_item_midrop" />
+         <item android:id="@id/menu_item_trash" android:title="@string/menu_item_trash" />
+         <item android:id="@id/immid_storage" android:title="@string/imm_str_storage" />
+-        <item android:id="@id/clean" android:title="@string/menu_item_cleanup" />
+         <item android:id="@id/immid_settings" android:title="@string/settings" />
+     </group>
+ </menu>
