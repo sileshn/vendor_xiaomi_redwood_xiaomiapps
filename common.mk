@@ -13,9 +13,10 @@ $(call inherit-product, $(XIAOMIAPPS_PATH)/common/common-vendor.mk)
 # Recorder instead of the MIUI Sound Recorder.
 TARGET_USES_MIUI_SOUNDRECORDER ?= true
 
-# The flag defaults to true, set it to false in the device tree before
-# inheriting this makefile (or in the environment) to opt out.
-TARGET_USES_MIUI_GALLERY ?= true
+# The MIUI Gallery is off by default, set the flag to true in the device tree
+# before inheriting this makefile (or in the environment) to install it.
+# It replaces Glimpse, which stays with the flag false.
+TARGET_USES_MIUI_GALLERY ?= false
 
 # The scanner opens the QR results of the Nezha and Hongkong cameras of
 # redwood-miuicamera. Aperture and the Redwood camera have their own, so it is

@@ -18,9 +18,9 @@ one by one.
   ```
 
   `TARGET_USES_MIUI_GALLERY` chooses what is installed, it defaults to
-  `true`. Set it to `false` before the inherit (or in the environment) to opt
-  out. It installs the MIUI Gallery, MediaEditor and ExtraPhoto, the Gallery
-  replaces Glimpse. With `false`, Glimpse stays.
+  `false`. Set it to `true` before the inherit (or in the environment) to
+  install the MIUI Gallery, MediaEditor and ExtraPhoto, the Gallery replaces
+  Glimpse. With `false`, Glimpse stays.
 
   The scanner follows the camera that redwood-miuicamera picks, see below.
   Inherit redwood-miuicamera before this repo.
@@ -53,7 +53,7 @@ installs it under the same flag, so add a new privileged permission there when t
 app starts requesting one.
 
 The Gallery, MediaEditor and ExtraPhoto are privileged apps. They are installed
-unless the device tree sets `TARGET_USES_MIUI_GALLERY := false` before it
+only when the device tree sets `TARGET_USES_MIUI_GALLERY := true` before it
 inherits `common.mk`, and then the Gallery replaces the Lineage Glimpse
 (`overrides` in its module). With the flag `false` the device keeps Glimpse and
 none of the three is built. Their privapp allowlist, default runtime
