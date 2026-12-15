@@ -26,3 +26,16 @@ product/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk:system/priv-app/ExtraPhotoGlo
 # Gallery apps - dada
 system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem.apk;EXTRACT_ONLY|a0ac9c308b7d1b7357d749cdcd2699c57990db30
 product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk;OVERRIDES=Glimpse|2d727b3bb24caa9ba763247a15c6b5e1815092fb|95dffb9e08e4380dadd951b72b5963d89a98cb86
+
+# Notes and File Explorer, from the hongkong dump OS4.0.5.0.XFRMIXM. Rebuilt in full
+# against the nezha miuisystem-h4.apk, so extract the 'Xiaomi apps*' section of the
+# nezha dump first:
+#   ./extract-files.py --no-cleanup --section 'Notes*' /path/to/hongkong-dump
+#   ./extract-files.py --no-cleanup --section 'File Explorer*' /path/to/hongkong-dump
+# Add the hash of the rebuilt APK to the line after the first build.
+
+# Notes - hongkong
+mi_ext/product/data-app/MIUINotes/MIUINotes.apk:system/priv-app/MIUINotes/MIUINotes.apk|9715c8604eb3c71b82d928661795d52e8c1aac20
+
+# File Explorer - hongkong
+product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk|8513164088053a2e04b8ecfa7dc01dcdbb566c80

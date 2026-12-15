@@ -37,12 +37,15 @@ MIUI_FRAMEWORK_DADA = os.path.join(
 # GitHub rejects files over 100MB, and the Gallery, MediaEditor and ExtraPhoto
 # are all bigger than that, so they are stored split in parts and joined again
 # at build time by a genrule, which extract-files writes next to the parts.
+# Notes and File Explorer are split too, so a larger rebuilt APK never hits it.
 SPLIT_APKS = [
     os.path.join(COMMON_DIR, 'proprietary/system/priv-app', d, f'{n}.apk')
     for d, n in (
         ('MIUIGalleryGlobal', 'MIUIGalleryGlobal'),
         ('MiuiMediaEditor', 'MiuiMediaEditor'),
         ('ExtraPhotoGlobal', 'ExtraPhotoGlobal'),
+        ('MIUINotes', 'MIUINotes'),
+        ('MIUIFileExplorer', 'MIUIFileExplorer'),
     )
 ]
 
@@ -94,10 +97,13 @@ def write_parts_bp(path: str) -> bool:
 
 
 # Installed by common.mk only with TARGET_USES_MIUI_GALLERY (the three Gallery
-# apps), TARGET_USES_MIUI_SOUNDRECORDER (the recorder) or the camera (the
-# scanner), so they are taken out of the generated common-vendor.mk
+# apps), TARGET_USES_MIUI_SOUNDRECORDER (the recorder), TARGET_USES_MIUI_NOTES,
+# TARGET_USES_MIUI_FILEEXPLORER or the camera (the scanner), so they are taken
+# out of the generated common-vendor.mk
 GALLERY_PACKAGES = ('MIUIGalleryGlobal', 'MiuiMediaEditor', 'ExtraPhotoGlobal')
 RECORDER_PACKAGES = ('MIUISoundRecorder',)
+NOTES_PACKAGES = ('MIUINotes',)
+FILEEXPLORER_PACKAGES = ('MIUIFileExplorer',)
 SCANNER_PACKAGES = ('MiuiScanner',)
 
 
@@ -234,6 +240,10 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('patches/MiuiExtraPhoto'),
     'system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk': dada_rebuild_fixup()
         .apktool_patch('patches/MIUIGalleryGlobal'),
+    'system/priv-app/MIUINotes/MIUINotes.apk': apk_rebuild_fixup()
+        .apktool_patch('patches/MIUINotes'),
+    'system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk': apk_rebuild_fixup()
+        .apktool_patch('patches/MIUIFileExplorer'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
@@ -257,7 +267,12 @@ if __name__ == '__main__':
     edit_file(
         os.path.join(COMMON_DIR, 'common-vendor.mk'),
         lambda c: drop_packages(
-            c, GALLERY_PACKAGES + SCANNER_PACKAGES + RECORDER_PACKAGES
+            c,
+            GALLERY_PACKAGES
+            + SCANNER_PACKAGES
+            + RECORDER_PACKAGES
+            + NOTES_PACKAGES
+            + FILEEXPLORER_PACKAGES,
         ),
     )
 

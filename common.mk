@@ -18,6 +18,12 @@ TARGET_USES_MIUI_SOUNDRECORDER ?= true
 # It replaces Glimpse, which stays with the flag false.
 TARGET_USES_MIUI_GALLERY ?= false
 
+# MIUI Notes and File Explorer are off by default, set the flag to true in the
+# device tree before inheriting this makefile (or in the environment) to install
+# one. Neither replaces another app.
+TARGET_USES_MIUI_NOTES ?= false
+TARGET_USES_MIUI_FILEEXPLORER ?= false
+
 # The scanner opens the QR results of the Nezha and Hongkong cameras of
 # redwood-miuicamera. Aperture and the Redwood camera have their own, so it is
 # only installed with those two. MIUICAM_CAMERA is the camera that makefile
@@ -59,4 +65,24 @@ PRODUCT_PACKAGES += \
 # Permissions
 PRODUCT_COPY_FILES += \
     $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuisoundrecorder.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuisoundrecorder.xml
+endif
+
+# MIUI Notes
+ifeq ($(TARGET_USES_MIUI_NOTES),true)
+PRODUCT_PACKAGES += \
+    MIUINotes
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuinotes.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuinotes.xml
+endif
+
+# MIUI File Explorer
+ifeq ($(TARGET_USES_MIUI_FILEEXPLORER),true)
+PRODUCT_PACKAGES += \
+    MIUIFileExplorer
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuifileexplorer.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuifileexplorer.xml
 endif

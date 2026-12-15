@@ -32,6 +32,8 @@ one by one.
 | --- | --- | --- |
 | `TARGET_USES_MIUI_GALLERY` | `false` | `true` installs the MIUI Gallery, MediaEditor and ExtraPhoto, the Gallery replaces Glimpse. With `false`, Glimpse stays |
 | `TARGET_USES_MIUI_SOUNDRECORDER` | `true` | `true` installs the MIUI Sound Recorder, it replaces the Lineage Recorder. With `false`, the Lineage Recorder stays |
+| `TARGET_USES_MIUI_NOTES` | `false` | `true` installs MIUI Notes. It replaces no other app |
+| `TARGET_USES_MIUI_FILEEXPLORER` | `false` | `true` installs the MIUI File Explorer. It replaces no other app |
 
 The scanner has no flag of its own, it is installed with the Nezha and
 Hongkong cameras of redwood-miuicamera, see below. The camera flags
@@ -55,6 +57,8 @@ patch lists them), a flag that no makefile defined is not shown.
 | MIUIGalleryGlobal | `com.miui.gallery` | dada OS3.0.305.0.WOCEUXM, 4.3.1.16-global | `patches/MIUIGalleryGlobal/` |
 | MiuiMediaEditor | `com.miui.mediaeditor` | nezha OS4.0.0.10.XPAMIXM, 2.10.43.0.4-global | `patches/MIMediaEditorGlobal/` |
 | ExtraPhotoGlobal | `com.miui.extraphoto` | nezha OS4.0.0.10.XPAMIXM, 2.2.1.0.1-global | `patches/MiuiExtraPhoto/` |
+| MIUINotes | `com.miui.notes` | hongkong OS4.0.5.0.XFRMIXM, 3.2.8.1 | `patches/MIUINotes/` |
+| MIUIFileExplorer | `com.mi.android.globalFileexplorer` | hongkong OS4.0.5.0.XFRMIXM, V1-260305 | `patches/MIUIFileExplorer/` |
 
 The scanner opens the QR results of the MIUI Camera, so it is installed only
 with the Nezha or the Hongkong camera of redwood-miuicamera (the camera the
@@ -81,7 +85,20 @@ against the dada `miuisystem.apk`. The MediaEditor is rebuilt in full against
 the nezha framework. ExtraPhoto keeps its stock resources and native libraries,
 only the dex files and the manifest come from the rebuild.
 
-The APKs of these three are not in the repo yet, extract them from the dumps,
+MIUI Notes and the MIUI File Explorer are privileged apps from the hongkong dump.
+Each is installed only when its flag (`TARGET_USES_MIUI_NOTES`,
+`TARGET_USES_MIUI_FILEEXPLORER`) is `true`, both default to `false`. Neither
+overrides another app. Their privapp allowlists are
+`configs/permissions/privapp-permissions-miuinotes.xml` and
+`configs/permissions/privapp-permissions-miuifileexplorer.xml`, installed under
+the same flags, and `extract-files.py` keeps both out of the generated
+`common/common-vendor.mk`. The patches come from the renoir repo, they remove
+the MIUI shared libraries, the Xiaomi account and cloud features, the ads and
+the MIUI checks, and translate the Chinese strings. Both are rebuilt in full
+(`apk_rebuild_fixup`) against the nezha `miuisystem-h4.apk`. Stock hashes:
+Notes `9715c860…`, File Explorer `85131640…`, see `proprietary-files.txt`.
+
+The APKs of these apps are not in the repo yet, extract them from the dumps,
 one section per dump, then commit the APKs and the generated
 `common/Android.bp` and `common/common-vendor.mk`:
 
@@ -90,10 +107,13 @@ one section per dump, then commit the APKs and the generated
 ./extract-files.py --no-cleanup --section 'Sound Recorder*' /path/to/nezha-dump
 ./extract-files.py --no-cleanup --section 'Gallery apps - nezha' /path/to/nezha-dump
 ./extract-files.py --no-cleanup --section 'Gallery apps - dada' /path/to/dada-dump
+./extract-files.py --no-cleanup --section 'Notes*' /path/to/hongkong-dump
+./extract-files.py --no-cleanup --section 'File Explorer*' /path/to/hongkong-dump
 ```
 
 The first command extracts the nezha `miuisystem-h4.apk`, which is not committed
-and is needed to rebuild the apps. The dada one comes with the dada section.
+and is needed to rebuild the apps, Notes and File Explorer included, so run it
+before them. The dada one comes with the dada section.
 
 If the generation of the makefiles complains about an APK of the other section,
 run that section first.
@@ -101,6 +121,7 @@ run that section first.
 The Gallery (110 MB), MediaEditor (257 MB) and ExtraPhoto (102 MB) are over the
 100 MB file limit of GitHub, so they are committed split in parts of 20 MB
 (`MIUIGalleryGlobal.apk.part00`, ...), like the camera of redwood-miuicamera.
+Notes and File Explorer are split the same way, in case the rebuilt APKs are big.
 `extract-files.py` splits them, writes the genrule that joins the parts at build
 time (`merge_<App>`) next to them, points the generated `common/Android.bp` at
 it and keeps the joined APKs out of git with a `.gitignore` in each directory.
