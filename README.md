@@ -104,7 +104,9 @@ MIUI Compass is a normal app from the hongkong dump (`system/app`, no privapp
 allowlist), installed only with `TARGET_USES_MIUI_COMPASS=true`, default `false`.
 Its patches add a non-MIUI `miui.util.HapticFeedbackUtil` stub (the app crashed
 in `onCreate` without it), drop the `miui.util.FeatureParser` lookup and make its
-backup agent extend the AOSP `BackupAgentHelper`. It keeps its stock resources
+backup agent extend the AOSP `BackupAgentHelper`. The altitude calibration never
+sends the location to the Xiaomi weather service and the MiSight events are not
+sent. It keeps its stock resources
 (`apk_patch_fixup`), stock hash `a50175d2…`, see `proprietary-files.txt`.
 
 The APKs of these apps are not in the repo yet, extract them from the dumps,
