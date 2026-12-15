@@ -1,0 +1,30 @@
+diff -ruN a/smali/com/android/fileexplorer/fileparse/manager/FileParseTask$9.smali b/smali/com/android/fileexplorer/fileparse/manager/FileParseTask$9.smali
+--- a/smali/com/android/fileexplorer/fileparse/manager/FileParseTask$9.smali	2026-10-17 19:31:40.027760099 +0900
++++ b/smali/com/android/fileexplorer/fileparse/manager/FileParseTask$9.smali	2026-10-17 19:31:46.596897785 +0900
+@@ -161,7 +161,10 @@
+     .line 6
+     iget-object v0, p1, Lcom/android/fileexplorer/network/model/FileParseOutputData;->uploadStatus:Ljava/lang/String;
+ 
+-    invoke-virtual {v0}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
++    # Use Locale.ROOT so Turkish/Azerbaijani dotted-İ casing cannot break Enum.valueOf.
++    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff -ruN a/smali/com/android/fileexplorer/fileparse/manager/FileParseTask.smali b/smali/com/android/fileexplorer/fileparse/manager/FileParseTask.smali
+--- a/smali/com/android/fileexplorer/fileparse/manager/FileParseTask.smali	2026-10-17 19:31:40.020759952 +0900
++++ b/smali/com/android/fileexplorer/fileparse/manager/FileParseTask.smali	2026-10-17 19:31:46.597897806 +0900
+@@ -1212,7 +1212,10 @@
+ 
+     iget-object v3, p1, Lcom/android/fileexplorer/fileparse/model/FileParseTaskVo;->uploadStatus:Ljava/lang/String;
+ 
+-    invoke-virtual {v3}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
++    # Use Locale.ROOT so Turkish/Azerbaijani dotted-İ casing cannot break Enum.valueOf.
++    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v3, v5}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+ 
+     move-result-object v3
+ 

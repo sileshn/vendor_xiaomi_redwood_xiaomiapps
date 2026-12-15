@@ -1,0 +1,44 @@
+--- a/smali/com/miui/doodle/utils/RomUtils.smali
++++ b/smali/com/miui/doodle/utils/RomUtils.smali
+@@ -84,7 +84,8 @@
+ .method public final isPadDevice()Z
+     .locals 0
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method
+--- a/smali/lc/e.smali
++++ b/smali/lc/e.smali
+@@ -1716,11 +1716,8 @@
+ 
+     move-result v22
+ 
+-    const-string v3, "support_stylus_gesture"
+-
+-    invoke-static {v3, v4}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
+-
+-    move-result v23
++    # renoir has no stylus; PixelOS does not provide miui.util.FeatureParser.
++    const/16 v23, 0x0
+ 
+     invoke-static {}, Lcom/miui/handwriting/common/data/dataset/HistorySet;->isMathRecognitionEnabled()Z
+ 
+--- a/smali/lc/o.smali
++++ b/smali/lc/o.smali
+@@ -3443,11 +3443,8 @@
+     invoke-virtual {v1, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+ 
+     :cond_9
+-    const-string v1, "support_stylus_gesture"
+-
+-    invoke-static {v1, v2}, Lmiui/util/FeatureParser;->getBoolean(Ljava/lang/String;Z)Z
+-
+-    move-result v1
++    # renoir has no stylus; PixelOS does not provide miui.util.FeatureParser.
++    const/4 v1, 0x0
+ 
+     if-nez v1, :cond_a
+ 

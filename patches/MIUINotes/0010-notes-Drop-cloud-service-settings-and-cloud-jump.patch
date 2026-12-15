@@ -1,0 +1,114 @@
+--- a/res/xml/fold_app_preferences.xml
++++ b/res/xml/fold_app_preferences.xml
+@@ -5,10 +5,6 @@
+         <miuix.preference.DropDownPreference android:entries="@array/big_screen_layouts" android:title="@string/setting_big_screen_layout_title" android:key="pref_key_note_homepage_array_way" />
+         <com.miui.notes.ui.DoubleImagePreference android:enabled="false" android:key="pref_key_layout_demo" />
+     </PreferenceCategory>
+-    <PreferenceCategory android:title="@string/setting_cloud_service">
+-        <com.miui.notes.preference.PreferenceMiCloud android:title="@string/setting_micloud_sync_title" android:key="pref_micloud" />
+-        <Preference android:persistent="false" android:title="@string/trash_folder_name_new" android:key="pref_key_cloud_trash_bin" />
+-    </PreferenceCategory>
+     <PreferenceCategory android:title="@string/pref_title_note_style">
+         <miuix.preference.DropDownPreference android:title="@string/pref_title_font_size" android:key="pref_key_font_size" />
+         <miuix.preference.DropDownPreference android:entries="@array/note_sort_way" android:title="@string/note_sort_way" android:key="pref_key_note_sort_way" />
+--- a/res/xml/pad_app_preferences.xml
++++ b/res/xml/pad_app_preferences.xml
+@@ -1,9 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <PreferenceScreen
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <PreferenceCategory>
+-        <com.miui.notes.preference.PreferenceMiCloud android:title="@string/setting_micloud_sync_title" android:key="pref_micloud" />
+-    </PreferenceCategory>
+     <PreferenceCategory android:title="@string/pref_title_note_style">
+         <miuix.preference.DropDownPreference android:title="@string/pref_title_font_size" android:key="pref_key_font_size" />
+         <miuix.preference.DropDownPreference android:entries="@array/note_sort_way" android:title="@string/note_sort_way" android:key="pref_key_note_sort_way" />
+@@ -14,9 +11,6 @@
+     <PreferenceCategory android:title="@string/remind_title">
+         <androidx.preference.CheckBoxPreference android:title="@string/pref_remind_type_title_new" android:key="pref_remind_type" android:summary="@string/pref_remind_type_summary_new" />
+     </PreferenceCategory>
+-    <PreferenceCategory android:title="@string/pref_title_common">
+-        <Preference android:persistent="false" android:title="@string/trash_folder_name_new" android:key="pref_key_cloud_trash_bin" />
+-    </PreferenceCategory>
+     <PreferenceCategory android:title="@string/setting_other">
+         <Preference android:title="@string/setting_privacy" android:key="privacy_policy" />
+         <Preference android:title="@string/user_agreement" android:key="pref_user_agreement" />
+--- a/res/xml/phone_app_preferences.xml
++++ b/res/xml/phone_app_preferences.xml
+@@ -1,10 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <PreferenceScreen
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <PreferenceCategory android:title="@string/setting_cloud_service">
+-        <com.miui.notes.preference.PreferenceMiCloud android:title="@string/setting_micloud_sync_title" android:key="pref_micloud" />
+-        <Preference android:persistent="false" android:title="@string/trash_folder_name_new" android:key="pref_key_cloud_trash_bin" />
+-    </PreferenceCategory>
+     <PreferenceCategory android:title="@string/pref_title_note_style">
+         <miuix.preference.DropDownPreference android:title="@string/pref_title_font_size" android:key="pref_key_font_size" />
+         <miuix.preference.DropDownPreference android:entries="@array/note_sort_way" android:title="@string/note_sort_way" android:key="pref_key_note_sort_way" />
+--- a/res/xml/preferences_settings.xml
++++ b/res/xml/preferences_settings.xml
+@@ -9,10 +9,6 @@
+         <Preference android:title="@string/ai_settings_wearable_device_settings_title" android:key="pref_wearable_auto_note" android:summary="@string/ai_settings_wearable_device_settings_summary" />
+         <miuix.preference.DropDownPreference android:title="@string/settings_ai_engine_source_title" android:key="pref_ai_engine_source" android:summary="@string/settings_ai_engine_source_summary" android:defaultValue="miclaw" app:entries="@array/settings_ai_engine_source_entries" app:entryValues="@array/settings_ai_engine_source_values" />
+     </PreferenceCategory>
+-    <PreferenceCategory android:title="@string/settings_category_cloud" android:key="pref_category_cloud">
+-        <miuix.preference.TextPreference android:title="@string/settings_micloud_title" android:key="pref_micloud" android:summary="@string/settings_micloud_summary" />
+-        <Preference android:title="@string/settings_recently_deleted_title" android:key="pref_recently_deleted" android:summary="@string/settings_recently_deleted_summary" />
+-    </PreferenceCategory>
+     <PreferenceCategory android:title="@string/settings_category_note_style" android:key="pref_category_note_style">
+         <miuix.preference.DropDownPreference android:title="@string/settings_note_sort_way_title" android:key="pref_key_note_sort_way" android:defaultValue="1" app:entries="@array/settings_note_sort_way_entries" app:entryValues="@array/settings_note_sort_way_values" />
+         <miuix.preference.DropDownPreference android:title="@string/settings_font_size_title" android:key="pref_font_size" android:defaultValue="1" app:entries="@array/settings_font_size_entries" app:entryValues="@array/settings_font_size_values" />
+--- a/smali_classes2/com/miui/notes/page/o.smali
++++ b/smali_classes2/com/miui/notes/page/o.smali
+@@ -123,7 +123,7 @@
+ 
+     if-eqz p0, :cond_3
+ 
+-    invoke-static {p0}, Lmiui/cloud/stat/MiCloudStatUtil;->startMiCloudMainActivity(Landroid/content/Context;)V
++    # The MIUI Cloud app is not shipped in this port; disable the cloud jump.
+ 
+     :cond_3
+     :goto_1
+--- a/smali_classes2/com/miui/notes/page/t.smali
++++ b/smali_classes2/com/miui/notes/page/t.smali
+@@ -88,7 +88,7 @@
+ 
+     if-eqz p0, :cond_2
+ 
+-    invoke-static {p0}, Lmiui/cloud/stat/MiCloudStatUtil;->startMiCloudMainActivity(Landroid/content/Context;)V
++    # The MIUI Cloud app is not shipped in this port; disable the cloud jump.
+ 
+     goto :goto_0
+ 
+@@ -290,7 +290,7 @@
+ 
+     if-eqz p0, :cond_8
+ 
+-    invoke-static {p0}, Lmiui/cloud/stat/MiCloudStatUtil;->startMiCloudMainActivity(Landroid/content/Context;)V
++    # The MIUI Cloud app is not shipped in this port; disable the cloud jump.
+ 
+     goto :goto_2
+ 
+--- a/smali_classes2/com/miui/notes/page/t1.smali
++++ b/smali_classes2/com/miui/notes/page/t1.smali
+@@ -71,7 +71,7 @@
+ 
+     if-eqz p0, :cond_1
+ 
+-    invoke-static {p0}, Lmiui/cloud/stat/MiCloudStatUtil;->startMiCloudMainActivity(Landroid/content/Context;)V
++    # The MIUI Cloud app is not shipped in this port; disable the cloud jump.
+ 
+     goto :goto_0
+ 
+--- a/smali_classes2/mm/a.smali
++++ b/smali_classes2/mm/a.smali
+@@ -1251,7 +1251,7 @@
+ 
+     if-eqz p0, :cond_11
+ 
+-    invoke-static {p0}, Lmiui/cloud/stat/MiCloudStatUtil;->startMiCloudMainActivity(Landroid/content/Context;)V
++    # The MIUI Cloud app is not shipped in this port; disable the cloud jump.
+ 
+     return v0
+ 

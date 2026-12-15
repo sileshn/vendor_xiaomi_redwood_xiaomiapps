@@ -1,0 +1,26 @@
+From 6778fe6c4f661fbcc3af9478888453876c6d5b53 Mon Sep 17 00:00:00 2001
+From: "DeepSeek V4.1 Flash Free" <opencode@localhost>
+Date: Fri, 16 Oct 2026 00:37:30 +0900
+Subject: [PATCH 2/2] fileexplorer: Translate the remaining Chinese strings to
+ Korean
+
+---
+ res/values-ko/strings.xml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/res/values-ko/strings.xml b/res/values-ko/strings.xml
+index 6fa61ab..9041c00 100644
+--- a/res/values-ko/strings.xml
++++ b/res/values-ko/strings.xml
+@@ -1106,4 +1106,8 @@
+     <string name="year_month_day_format">yyyy년M월d일</string>
+     <string name="yes">네</string>
+     <string name="yesterday">어제</string>
++
++    <!-- PixelOS: Korean translations for strings whose default value is Chinese-only -->
++    <string name="menu_new_display_open">새 창에서 열기</string>
++    <string name="menu_pc_open">PC 프로그램으로 열기</string>
+ </resources>
+-- 
+2.55.0
+

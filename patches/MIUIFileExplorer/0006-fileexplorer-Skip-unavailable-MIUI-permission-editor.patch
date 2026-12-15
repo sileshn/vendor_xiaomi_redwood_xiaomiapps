@@ -1,0 +1,12 @@
+--- a/smali/com/android/fileexplorer/util/PermissionUtils.smali	2026-10-17 19:19:49.855285593 +0900
++++ b/smali/com/android/fileexplorer/util/PermissionUtils.smali	2026-10-17 19:19:49.855285593 +0900
+@@ -446,7 +446,8 @@
+ .method public static startNewAppPermsManager(Landroid/content/Context;)V
+     .locals 3
+ 
+-    sget-boolean v0, Lcom/android/fileexplorer/model/Config;->IS_GLOBAL:Z
++    # PixelOS is not a MIUI global build; always use the AOSP app-details screen.
++    const/4 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 

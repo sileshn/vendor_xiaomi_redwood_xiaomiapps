@@ -1,0 +1,976 @@
+--- a/smali/bd/b.smali
++++ b/smali/bd/b.smali
+@@ -76,7 +76,8 @@
+ 
+     invoke-virtual {v0, p1}, La50/b;->c(Landroid/content/Context;)V
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-nez v0, :cond_0
+ 
+--- a/smali/bd/h.smali
++++ b/smali/bd/h.smali
+@@ -135,7 +135,8 @@
+ 
+     iput-object p1, p0, Lbd/h;->g:Lbd/e;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     const/16 v0, 0x60
+ 
+--- a/smali/com/miui/ai/text/widget/AISettingActivity.smali
++++ b/smali/com/miui/ai/text/widget/AISettingActivity.smali
+@@ -277,7 +277,8 @@
+ 
+     move-result-object p1
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-nez v0, :cond_2
+ 
+@@ -335,7 +336,8 @@
+ 
+     invoke-static {p0}, Lt6/k8;->b(Landroid/app/Activity;)V
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     const/4 v0, 0x1
+ 
+--- a/smali/com/miui/hybirdeditor/RichEditorWebView.smali
++++ b/smali/com/miui/hybirdeditor/RichEditorWebView.smali
+@@ -2509,7 +2509,8 @@
+     :goto_4
+     sget-object v2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_6
+ 
+--- a/smali/com/miui/hybirdeditor/jsbridge/LiteHybridEditorScriptInterface.smali
++++ b/smali/com/miui/hybirdeditor/jsbridge/LiteHybridEditorScriptInterface.smali
+@@ -460,7 +460,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_1
+ 
+--- a/smali/f9/d.smali
++++ b/smali/f9/d.smali
+@@ -129,7 +129,8 @@
+ 
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     iput-boolean p1, p0, Lf9/d;->mIsPadDevice:Z
+ 
+--- a/smali/fb/b.smali
++++ b/smali/fb/b.smali
+@@ -106,7 +106,8 @@
+ 
+     sget-object p0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p0, 0x0
+ 
+     if-nez p0, :cond_2
+ 
+--- a/smali/i9/f.smali
++++ b/smali/i9/f.smali
+@@ -88,7 +88,8 @@
+     goto :goto_0
+ 
+     :cond_1
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_2
+ 
+--- a/smali/j9/o.smali
++++ b/smali/j9/o.smali
+@@ -120,7 +120,8 @@
+     return-object v0
+ 
+     :cond_0
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_1
+ 
+--- a/smali/j9/s.smali
++++ b/smali/j9/s.smali
+@@ -680,7 +680,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+--- a/smali/rc/c.smali
++++ b/smali/rc/c.smali
+@@ -1976,7 +1976,8 @@
+ 
+     sget-object v2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_26
+ 
+--- a/smali/sa/a.smali
++++ b/smali/sa/a.smali
+@@ -542,7 +542,8 @@
+     :cond_0
+     sget-object v1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v1, 0x0
+ 
+     const/4 v2, 0x1
+ 
+@@ -804,7 +805,8 @@
+     :cond_6
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_7
+ 
+@@ -933,7 +935,8 @@
+ 
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_0
+ 
+@@ -1159,7 +1162,8 @@
+     :goto_0
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_5
+ 
+--- a/smali/t6/t5.smali
++++ b/smali/t6/t5.smali
+@@ -183,7 +183,8 @@
+ 
+     if-nez v0, :cond_0
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-nez v0, :cond_0
+ 
+--- a/smali_classes2/ah/s.smali
++++ b/smali_classes2/ah/s.smali
+@@ -3193,7 +3193,8 @@
+ 
+     sget-object v3, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v3, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v3, 0x0
+ 
+     if-nez v3, :cond_9
+ 
+--- a/smali_classes2/com/miui/notes/ai/internaltest/InteralTestInviteActivity.smali
++++ b/smali_classes2/com/miui/notes/ai/internaltest/InteralTestInviteActivity.smali
+@@ -426,7 +426,8 @@
+     goto :goto_2
+ 
+     :cond_7
+-    sget-boolean v4, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v4, 0x0
+ 
+     if-eqz v4, :cond_b
+ 
+--- a/smali_classes2/com/miui/notes/page/PadNoteListPageFragment.smali
++++ b/smali_classes2/com/miui/notes/page/PadNoteListPageFragment.smali
+@@ -516,7 +516,8 @@
+ 
+     sget-object v3, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v3, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v3, 0x0
+ 
+     if-eqz v3, :cond_1
+ 
+@@ -1401,7 +1402,8 @@
+     :cond_0
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_1
+ 
+--- a/smali_classes2/com/miui/notes/page/b0.smali
++++ b/smali_classes2/com/miui/notes/page/b0.smali
+@@ -300,7 +300,8 @@
+ 
+     sget-object p2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p2, 0x0
+ 
+     if-nez p2, :cond_1
+ 
+@@ -3848,7 +3849,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+--- a/smali_classes2/com/miui/notes/page/j0.smali
++++ b/smali_classes2/com/miui/notes/page/j0.smali
+@@ -169,7 +169,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     const/4 v1, 0x1
+ 
+@@ -283,7 +284,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     const/4 v1, 0x1
+ 
+--- a/smali_classes2/com/miui/notes/page/v.smali
++++ b/smali_classes2/com/miui/notes/page/v.smali
+@@ -70,7 +70,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_2
+ 
+@@ -111,7 +112,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_4
+ 
+--- a/smali_classes2/com/miui/notes/ui/activity/EditActivity.smali
++++ b/smali_classes2/com/miui/notes/ui/activity/EditActivity.smali
+@@ -675,7 +675,8 @@
+ 
+     move-result v11
+ 
+-    sget-boolean v12, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v12, 0x0
+ 
+     invoke-static {}, Lt6/o5;->i()Z
+ 
+--- a/smali_classes2/com/miui/notes/widget/a.smali
++++ b/smali_classes2/com/miui/notes/widget/a.smali
+@@ -457,7 +457,8 @@
+ 
+     sget-object v3, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v3, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v3, 0x0
+ 
+     if-nez v3, :cond_9
+ 
+--- a/smali_classes2/com/miui/pad/feature/notes/multihandwrite/b1.smali
++++ b/smali_classes2/com/miui/pad/feature/notes/multihandwrite/b1.smali
+@@ -5444,7 +5444,8 @@
+     :cond_2
+     sget-object v2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_6
+ 
+--- a/smali_classes2/com/miui/pad/feature/notes/multihandwrite/l3.smali
++++ b/smali_classes2/com/miui/pad/feature/notes/multihandwrite/l3.smali
+@@ -7226,7 +7226,8 @@
+     :cond_3
+     sget-object p2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p2, 0x0
+ 
+     if-eqz p2, :cond_5
+ 
+--- a/smali_classes2/com/miui/pad/feature/notes/multihandwrite/y0.smali
++++ b/smali_classes2/com/miui/pad/feature/notes/multihandwrite/y0.smali
+@@ -313,7 +313,8 @@
+ 
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_3
+ 
+--- a/smali_classes2/com/miui/pad/feature/notes/share/ExportShareActivity.smali
++++ b/smali_classes2/com/miui/pad/feature/notes/share/ExportShareActivity.smali
+@@ -1655,7 +1655,8 @@
+ 
+     sget-object v0, Lrb/h;->a:Ljava/lang/String;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+--- a/smali_classes2/com/miui/pad/feature/notes/share/PadSnsEditActivity.smali
++++ b/smali_classes2/com/miui/pad/feature/notes/share/PadSnsEditActivity.smali
+@@ -1631,7 +1631,8 @@
+ 
+     sget-object v10, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v10, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v10, 0x0
+ 
+     if-eqz v10, :cond_a
+ 
+@@ -1679,7 +1680,8 @@
+ 
+     sget-object v10, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v10, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v10, 0x0
+ 
+     if-eqz v10, :cond_c
+ 
+@@ -1971,7 +1973,8 @@
+ 
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_6
+ 
+--- a/smali_classes2/com/miui/richeditor/b.smali
++++ b/smali_classes2/com/miui/richeditor/b.smali
+@@ -14367,7 +14367,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     goto :goto_0
+ 
+--- a/smali_classes2/dg/e.smali
++++ b/smali_classes2/dg/e.smali
+@@ -341,7 +341,8 @@
+ 
+     if-eqz p1, :cond_4
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_4
+ 
+--- a/smali_classes2/dh/c.smali
++++ b/smali_classes2/dh/c.smali
+@@ -384,7 +384,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+@@ -423,7 +424,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_1
+ 
+--- a/smali_classes2/dn/r0.smali
++++ b/smali_classes2/dn/r0.smali
+@@ -206,7 +206,8 @@
+ 
+     if-eqz p2, :cond_3
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_2
+ 
+--- a/smali_classes2/dn/s.smali
++++ b/smali_classes2/dn/s.smali
+@@ -198,7 +198,8 @@
+ 
+     if-eqz p2, :cond_5
+ 
+-    sget-boolean p3, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p3, 0x0
+ 
+     if-eqz p3, :cond_4
+ 
+--- a/smali_classes2/fn/l.smali
++++ b/smali_classes2/fn/l.smali
+@@ -191,7 +191,8 @@
+ 
+     sget-object p0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p0, 0x0
+ 
+     if-eqz p0, :cond_2
+ 
+--- a/smali_classes2/gn/d.smali
++++ b/smali_classes2/gn/d.smali
+@@ -239,7 +239,8 @@
+ 
+     sget-object v11, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v11, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v11, 0x0
+ 
+     if-eqz v11, :cond_7
+ 
+--- a/smali_classes2/im/a.smali
++++ b/smali_classes2/im/a.smali
+@@ -249,7 +249,8 @@
+ 
+     sget-object v1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_0
+ 
+@@ -1742,7 +1743,8 @@
+     :cond_b
+     sget-object v3, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v3, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v3, 0x0
+ 
+     if-eqz v3, :cond_c
+ 
+@@ -2393,7 +2395,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+--- a/smali_classes2/im/w.smali
++++ b/smali_classes2/im/w.smali
+@@ -159,7 +159,8 @@
+     :cond_3
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_4
+ 
+--- a/smali_classes2/jd/a1.smali
++++ b/smali_classes2/jd/a1.smali
+@@ -1659,7 +1659,8 @@
+     goto :goto_1
+ 
+     :cond_0
+-    sget-boolean v1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_1
+ 
+--- a/smali_classes2/km/d.smali
++++ b/smali_classes2/km/d.smali
+@@ -1486,7 +1486,8 @@
+     :goto_11
+     iput-boolean v2, p0, Lkm/d;->s:Z
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_2e
+ 
+--- a/smali_classes2/lf/d.smali
++++ b/smali_classes2/lf/d.smali
+@@ -407,7 +407,8 @@
+ 
+     invoke-static {p1, v0}, Lds/m;->y(Landroid/graphics/RuntimeShader;[F)V
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     const/4 v0, 0x1
+ 
+--- a/smali_classes2/rm/d.smali
++++ b/smali_classes2/rm/d.smali
+@@ -201,7 +201,8 @@
+ 
+     sget-object p0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p0, 0x0
+ 
+     if-nez p0, :cond_1
+ 
+--- a/smali_classes2/se/h.smali
++++ b/smali_classes2/se/h.smali
+@@ -1717,7 +1717,8 @@
+ 
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_0
+ 
+--- a/smali_classes2/vf/r.smali
++++ b/smali_classes2/vf/r.smali
+@@ -5600,7 +5600,8 @@
+     :goto_1
+     if-nez p3, :cond_4
+ 
+-    sget-boolean v4, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v4, 0x0
+ 
+     if-nez v4, :cond_4
+ 
+--- a/smali_classes2/vm/b.smali
++++ b/smali_classes2/vm/b.smali
+@@ -323,7 +323,8 @@
+ 
+     sget-object v12, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v12, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v12, 0x0
+ 
+     if-nez v12, :cond_2
+ 
+@@ -2386,7 +2387,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-nez v0, :cond_4e
+ 
+@@ -2558,7 +2560,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-nez v0, :cond_52
+ 
+--- a/smali_classes2/wf/a.smali
++++ b/smali_classes2/wf/a.smali
+@@ -701,7 +701,8 @@
+ 
+     sget-object p0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p0, 0x0
+ 
+     if-nez p0, :cond_1a
+ 
+--- a/smali_classes2/wf/l.smali
++++ b/smali_classes2/wf/l.smali
+@@ -1816,7 +1816,8 @@
+ 
+     iput-object v2, v1, Lwf/l;->z2:Lq50/f;
+ 
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-nez v2, :cond_b
+ 
+@@ -3405,7 +3406,8 @@
+ 
+     sget-object v3, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v3, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v3, 0x0
+ 
+     if-nez v3, :cond_6
+ 
+@@ -6257,7 +6259,8 @@
+     goto :goto_0
+ 
+     :cond_2
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_3
+ 
+--- a/smali_classes2/wf/o0.smali
++++ b/smali_classes2/wf/o0.smali
+@@ -6114,7 +6114,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-nez v0, :cond_1
+ 
+--- a/smali_classes2/wf/o1.smali
++++ b/smali_classes2/wf/o1.smali
+@@ -5189,7 +5189,8 @@
+     :cond_1
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_2
+ 
+@@ -6879,7 +6880,8 @@
+ 
+     sget-object v2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-nez v2, :cond_32
+ 
+@@ -7441,7 +7443,8 @@
+     :cond_2e
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_2f
+ 
+--- a/smali_classes2/wf/p1.smali
++++ b/smali_classes2/wf/p1.smali
+@@ -173,7 +173,8 @@
+     :cond_1
+     sget-object p0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p0, 0x0
+ 
+     if-nez p0, :cond_4
+ 
+--- a/smali_classes2/wf/z0.smali
++++ b/smali_classes2/wf/z0.smali
+@@ -455,7 +455,8 @@
+ 
+     sget-object v5, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v5, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v5, 0x0
+ 
+     if-nez v5, :cond_14
+ 
+--- a/smali_classes2/wm/a.smali
++++ b/smali_classes2/wm/a.smali
+@@ -291,7 +291,8 @@
+ 
+     sget-object v2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+--- a/smali_classes2/wm/a0.smali
++++ b/smali_classes2/wm/a0.smali
+@@ -1497,7 +1497,8 @@
+ 
+     sget-object v1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_1
+ 
+@@ -4709,7 +4710,8 @@
+     :cond_0
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_1
+ 
+@@ -4752,7 +4754,8 @@
+     :cond_2
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_3
+ 
+@@ -6140,7 +6143,8 @@
+ 
+     sget-object v4, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v4, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v4, 0x0
+ 
+     if-eqz v4, :cond_7
+ 
+--- a/smali_classes2/wm/l.smali
++++ b/smali_classes2/wm/l.smali
+@@ -878,7 +878,8 @@
+     :cond_2
+     sget-object v7, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v7, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v7, 0x0
+ 
+     if-eqz v7, :cond_3
+ 
+@@ -931,7 +932,8 @@
+     move v7, v6
+ 
+     :goto_2
+-    sget-boolean v8, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v8, 0x0
+ 
+     if-eqz v8, :cond_4
+ 
+--- a/smali_classes2/yg/v.smali
++++ b/smali_classes2/yg/v.smali
+@@ -187,7 +187,8 @@
+ 
+     iput-object p1, p0, Lyg/v;->o:Landroidx/fragment/app/r0;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-nez p1, :cond_0
+ 
+--- a/smali_classes2/ym/r.smali
++++ b/smali_classes2/ym/r.smali
+@@ -2461,7 +2461,8 @@
+     :cond_1
+     sget-object p1, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_4
+ 
+@@ -2971,7 +2972,8 @@
+ 
+     sget-object v5, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v5, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v5, 0x0
+ 
+     if-eqz v5, :cond_4
+ 
+@@ -3345,7 +3347,8 @@
+ 
+     sget-object p2, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean p2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p2, 0x0
+ 
+     if-eqz p2, :cond_1
+ 
+@@ -4020,7 +4023,8 @@
+ 
+     if-eqz p1, :cond_4
+ 
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     if-eqz p1, :cond_3
+ 
+--- a/smali_classes2/ze/a0.smali
++++ b/smali_classes2/ze/a0.smali
+@@ -5572,7 +5572,8 @@
+     goto/16 :goto_4
+ 
+     :cond_6
+-    sget-boolean p1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p1, 0x0
+ 
+     const/16 v2, 0xe
+ 
+@@ -10912,7 +10913,8 @@
+ 
+     invoke-virtual {v1, v0}, Landroid/view/Display;->getRealMetrics(Landroid/util/DisplayMetrics;)V
+ 
+-    sget-boolean v1, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_0
+ 
+@@ -14472,7 +14474,8 @@
+     goto :goto_0
+ 
+     :cond_0
+-    sget-boolean v2, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_1
+ 
+--- a/smali_classes2/ze/v0.smali
++++ b/smali_classes2/ze/v0.smali
+@@ -6257,7 +6257,8 @@
+     goto :goto_b
+ 
+     :cond_1b
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_1c
+ 
+--- a/smali_classes2/zm/i.smali
++++ b/smali_classes2/zm/i.smali
+@@ -1220,7 +1220,8 @@
+ 
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+--- a/smali_classes2/zm/j.smali
++++ b/smali_classes2/zm/j.smali
+@@ -502,7 +502,8 @@
+     :cond_1
+     sget-object v0, Lj9/o;->a:Lru/o;
+ 
+-    sget-boolean v0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_2
+ 
+--- a/smali_classes3/gw/n.smali
++++ b/smali_classes3/gw/n.smali
+@@ -566,7 +566,8 @@
+ 
+     if-nez p0, :cond_6
+ 
+-    sget-boolean p0, Lmiui/os/Build;->IS_TABLET:Z
++    # renoir is a phone; PixelOS does not provide miui.os.Build.
++    const/16 p0, 0x0
+ 
+     if-eqz p0, :cond_7
+ 

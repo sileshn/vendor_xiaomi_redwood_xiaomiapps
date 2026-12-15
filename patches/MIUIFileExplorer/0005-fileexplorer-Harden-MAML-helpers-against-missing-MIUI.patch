@@ -1,0 +1,53 @@
+--- a/smali_classes3/com/miui/maml/util/AppIconsHelper.smali	2026-10-17 19:19:49.853285554 +0900
++++ b/smali_classes3/com/miui/maml/util/AppIconsHelper.smali	2026-10-17 19:19:49.854285573 +0900
+@@ -1013,10 +1013,21 @@
+ 
+     .line 34
+     :cond_7
++    :try_start_ic3
+     invoke-static/range {p1 .. p3}, Lmiui/content/res/IconCustomizer;->getFancyIconRelativePath(Landroid/content/pm/PackageItemInfo;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
++    :try_end_ic3
++    .catchall {:try_start_ic3 .. :try_end_ic3} :catch_ic3
+ 
++    goto :ic3_normal
++
++    :catch_ic3
++    const/4 v0, 0x0
++
++    goto :goto_2
++
++    :ic3_normal
+     .line 35
+     :goto_2
+     sget-object v1, Lcom/miui/maml/util/AppIconsHelper;->mRendererCoreCache:Lcom/miui/maml/util/RendererCoreCache;
+--- a/smali_classes3/com/miui/maml/util/ConfigFile.smali	2026-10-17 19:19:49.850285495 +0900
++++ b/smali_classes3/com/miui/maml/util/ConfigFile.smali	2026-10-17 19:19:49.850285495 +0900
+@@ -1380,10 +1380,16 @@
+ 
+     .line 25
+     :goto_1
++    :try_start_tnu
+     invoke-static {p1}, Lmiui/content/res/ThemeNativeUtils;->updateFilePermissionWithThemeContext(Ljava/lang/String;)Z
++    :try_end_tnu
++    .catchall {:try_start_tnu .. :try_end_tnu} :catch_tnu
+ 
+     return v4
+ 
++    :catch_tnu
++    return v4
++
+     .line 26
+     :cond_3
+     :try_start_3
+--- a/smali_classes3/com/miui/maml/util/HideSdkDependencyUtils.smali	2026-10-17 19:19:49.850285495 +0900
++++ b/smali_classes3/com/miui/maml/util/HideSdkDependencyUtils.smali	2026-10-17 19:19:49.850285495 +0900
+@@ -46,6 +46,7 @@
+     iget v0, p0, Landroid/content/res/MiuiConfiguration;->themeChanged:I
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    .catchall {:try_start_0 .. :try_end_0} :catch_0
+ 
+     :goto_0
+     return v0
