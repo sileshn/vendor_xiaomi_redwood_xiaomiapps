@@ -46,4 +46,4 @@ product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MI
 # Add the hash of the patched APK to the line after the first build.
 
 # Compass - hongkong
-mi_ext/product/data-app/MIUICompassGlobal/MIUICompassGlobal.apk:system/app/MIUICompassGlobal/MIUICompassGlobal.apk|a50175d20f6e7afb2cb0fd4aabaeafdc88e43304
+mi_ext/product/data-app/MIUICompassGlobal/MIUICompassGlobal.apk:system/app/MIUICompassGlobal/MIUICompassGlobal.apk|a50175d20f6e7afb2cb0fd4aabaeafdc88e43304|f6bc194977d79fde102ec0b735b5bfcc399d51fe
