@@ -1,0 +1,53 @@
+--- a/res/xml/preferences_settings.xml
++++ b/res/xml/preferences_settings.xml
+@@ -1,14 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <PreferenceScreen
+   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+-    <PreferenceCategory android:title="@string/settings_category_ai" android:key="pref_category_ai">
+-        <SwitchPreference android:persistent="false" android:title="@string/ai_voice_title" android:key="pref_voice_memo" android:summary="@string/ai_setting_voice_memo_desc" app:singleLineTitle="false" />
+-        <SwitchPreference android:persistent="false" android:title="@string/ai_key_voice_note_title" android:key="pref_ai_key_voice_note" android:summary="@string/ai_key_voice_note_desc" app:singleLineTitle="false" />
+-        <SwitchPreference android:title="@string/settings_smart_call_note_title" android:key="pref_smart_call_note" android:summary="@string/ai_setting_call_note_desc" android:defaultValue="false" app:singleLineTitle="false" />
+-        <miuix.preference.TextPreference android:selectable="false" android:key="pref_smart_call_note_hint" android:summary="@string/settings_smart_call_note_unavailable" />
+-        <Preference android:title="@string/ai_settings_wearable_device_settings_title" android:key="pref_wearable_auto_note" android:summary="@string/ai_settings_wearable_device_settings_summary" />
+-        <miuix.preference.DropDownPreference android:title="@string/settings_ai_engine_source_title" android:key="pref_ai_engine_source" android:summary="@string/settings_ai_engine_source_summary" android:defaultValue="miclaw" app:entries="@array/settings_ai_engine_source_entries" app:entryValues="@array/settings_ai_engine_source_values" />
+-    </PreferenceCategory>
+     <PreferenceCategory android:title="@string/settings_category_note_style" android:key="pref_category_note_style">
+         <miuix.preference.DropDownPreference android:title="@string/settings_note_sort_way_title" android:key="pref_key_note_sort_way" android:defaultValue="1" app:entries="@array/settings_note_sort_way_entries" app:entryValues="@array/settings_note_sort_way_values" />
+         <miuix.preference.DropDownPreference android:title="@string/settings_font_size_title" android:key="pref_font_size" android:defaultValue="1" app:entries="@array/settings_font_size_entries" app:entryValues="@array/settings_font_size_values" />
+--- a/smali_classes2/ih/f.smali
++++ b/smali_classes2/ih/f.smali
+@@ -95,8 +95,17 @@
+ .method public final a()Z
+     .locals 0
+ 
+-    # Always report a lite device so the AI features stay hidden
+-    const/4 p0, 0x1
++    iget-object p0, p0, Lih/f;->e:Lru/o;
++
++    invoke-virtual {p0}, Lru/o;->getValue()Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/lang/Boolean;
++
++    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result p0
+ 
+     return p0
+ .end method
+--- a/smali_classes2/wi/i.smali
++++ b/smali_classes2/wi/i.smali
+@@ -361,6 +361,11 @@
+ .method public final e(Lfj/a;Lgv/a;Lgv/a;)V
+     .locals 7
+ 
++    # No Xiaomi consent or account gate: run the feature straight away.
++    invoke-interface {p2}, Lgv/a;->invoke()Ljava/lang/Object;
++
++    return-void
++
+     invoke-virtual {p0}, Lwi/i;->c()Lwi/l;
+ 
+     move-result-object v0
