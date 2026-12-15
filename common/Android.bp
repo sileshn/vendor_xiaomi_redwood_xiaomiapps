@@ -29,12 +29,34 @@ android_app_import {
 }
 
 android_app_import {
+    name: "MIUIFileExplorer",
+    owner: "xiaomi/redwood-xiaomiapps",
+    apk: ":merge_MIUIFileExplorer",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}
+
+android_app_import {
     name: "MIUIGalleryGlobal",
     owner: "xiaomi/redwood-xiaomiapps",
     apk: ":merge_MIUIGalleryGlobal",
     overrides: [
         "Glimpse",
     ],
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}
+
+android_app_import {
+    name: "MIUINotes",
+    owner: "xiaomi/redwood-xiaomiapps",
+    apk: ":merge_MIUINotes",
     certificate: "platform",
     dex_preopt: {
         enabled: false,

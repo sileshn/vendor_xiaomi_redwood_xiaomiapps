@@ -35,7 +35,7 @@ product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGal
 # Add the hash of the rebuilt APK to the line after the first build.
 
 # Notes - hongkong
-mi_ext/product/data-app/MIUINotes/MIUINotes.apk:system/priv-app/MIUINotes/MIUINotes.apk|9715c8604eb3c71b82d928661795d52e8c1aac20
+mi_ext/product/data-app/MIUINotes/MIUINotes.apk:system/priv-app/MIUINotes/MIUINotes.apk|9715c8604eb3c71b82d928661795d52e8c1aac20|75d01f423a24714e4f4a3a658d34e9bef26031d8
 
 # File Explorer - hongkong
-product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk|8513164088053a2e04b8ecfa7dc01dcdbb566c80
+product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk|8513164088053a2e04b8ecfa7dc01dcdbb566c80|958914339e5401a31edefee72f0eeee145d05732
