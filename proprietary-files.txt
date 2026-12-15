@@ -39,3 +39,11 @@ mi_ext/product/data-app/MIUINotes/MIUINotes.apk:system/priv-app/MIUINotes/MIUINo
 
 # File Explorer - hongkong
 product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk|8513164088053a2e04b8ecfa7dc01dcdbb566c80|958914339e5401a31edefee72f0eeee145d05732
+
+# Compass, from the hongkong dump OS4.0.5.0.XFRMIXM. Keeps its stock resources, only the code
+# and the manifest are rebuilt (against the nezha miuisystem-h4.apk, see above):
+#   ./extract-files.py --no-cleanup --section 'Compass*' /path/to/hongkong-dump
+# Add the hash of the patched APK to the line after the first build.
+
+# Compass - hongkong
+mi_ext/product/data-app/MIUICompassGlobal/MIUICompassGlobal.apk:system/app/MIUICompassGlobal/MIUICompassGlobal.apk|a50175d20f6e7afb2cb0fd4aabaeafdc88e43304

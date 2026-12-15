@@ -98,12 +98,13 @@ def write_parts_bp(path: str) -> bool:
 
 # Installed by common.mk only with TARGET_USES_MIUI_GALLERY (the three Gallery
 # apps), TARGET_USES_MIUI_SOUNDRECORDER (the recorder), TARGET_USES_MIUI_NOTES,
-# TARGET_USES_MIUI_FILEEXPLORER or the camera (the scanner), so they are taken
+# TARGET_USES_MIUI_FILEEXPLORER, TARGET_USES_MIUI_COMPASS or the camera (the scanner), so they are taken
 # out of the generated common-vendor.mk
 GALLERY_PACKAGES = ('MIUIGalleryGlobal', 'MiuiMediaEditor', 'ExtraPhotoGlobal')
 RECORDER_PACKAGES = ('MIUISoundRecorder',)
 NOTES_PACKAGES = ('MIUINotes',)
 FILEEXPLORER_PACKAGES = ('MIUIFileExplorer',)
+COMPASS_PACKAGES = ('MIUICompassGlobal',)
 SCANNER_PACKAGES = ('MiuiScanner',)
 
 
@@ -244,6 +245,8 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('patches/MIUINotes'),
     'system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk': apk_rebuild_fixup()
         .apktool_patch('patches/MIUIFileExplorer'),
+    'system/app/MIUICompassGlobal/MIUICompassGlobal.apk': apk_patch_fixup()
+        .apktool_patch('patches/MIUICompassGlobal'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
@@ -272,7 +275,8 @@ if __name__ == '__main__':
             + SCANNER_PACKAGES
             + RECORDER_PACKAGES
             + NOTES_PACKAGES
-            + FILEEXPLORER_PACKAGES,
+            + FILEEXPLORER_PACKAGES
+            + COMPASS_PACKAGES,
         ),
     )
 

@@ -34,6 +34,7 @@ one by one.
 | `TARGET_USES_MIUI_SOUNDRECORDER` | `true` | `true` installs the MIUI Sound Recorder, it replaces the Lineage Recorder. With `false`, the Lineage Recorder stays |
 | `TARGET_USES_MIUI_NOTES` | `false` | `true` installs MIUI Notes. It replaces no other app |
 | `TARGET_USES_MIUI_FILEEXPLORER` | `false` | `true` installs the MIUI File Explorer. It replaces no other app |
+| `TARGET_USES_MIUI_COMPASS` | `false` | `true` installs the MIUI Compass. It replaces no other app |
 
 The scanner has no flag of its own, it is installed with the Nezha and
 Hongkong cameras of redwood-miuicamera, see below. The camera flags
@@ -59,6 +60,7 @@ patch lists them), a flag that no makefile defined is not shown.
 | ExtraPhotoGlobal | `com.miui.extraphoto` | nezha OS4.0.0.10.XPAMIXM, 2.2.1.0.1-global | `patches/MiuiExtraPhoto/` |
 | MIUINotes | `com.miui.notes` | hongkong OS4.0.5.0.XFRMIXM, 3.2.8.1 | `patches/MIUINotes/` |
 | MIUIFileExplorer | `com.mi.android.globalFileexplorer` | hongkong OS4.0.5.0.XFRMIXM, V1-260305 | `patches/MIUIFileExplorer/` |
+| MIUICompassGlobal | `com.miui.compass` | hongkong OS4.0.5.0.XFRMIXM, 17.1.4.0 | `patches/MIUICompassGlobal/` |
 
 The scanner opens the QR results of the MIUI Camera, so it is installed only
 with the Nezha or the Hongkong camera of redwood-miuicamera (the camera the
@@ -98,6 +100,13 @@ the MIUI checks, and translate the Chinese strings. Both are rebuilt in full
 (`apk_rebuild_fixup`) against the nezha `miuisystem-h4.apk`. Stock hashes:
 Notes `9715c860…`, File Explorer `85131640…`, see `proprietary-files.txt`.
 
+MIUI Compass is a normal app from the hongkong dump (`system/app`, no privapp
+allowlist), installed only with `TARGET_USES_MIUI_COMPASS=true`, default `false`.
+Its patches add a non-MIUI `miui.util.HapticFeedbackUtil` stub (the app crashed
+in `onCreate` without it), drop the `miui.util.FeatureParser` lookup and make its
+backup agent extend the AOSP `BackupAgentHelper`. It keeps its stock resources
+(`apk_patch_fixup`), stock hash `a50175d2…`, see `proprietary-files.txt`.
+
 The APKs of these apps are not in the repo yet, extract them from the dumps,
 one section per dump, then commit the APKs and the generated
 `common/Android.bp` and `common/common-vendor.mk`:
@@ -109,6 +118,7 @@ one section per dump, then commit the APKs and the generated
 ./extract-files.py --no-cleanup --section 'Gallery apps - dada' /path/to/dada-dump
 ./extract-files.py --no-cleanup --section 'Notes*' /path/to/hongkong-dump
 ./extract-files.py --no-cleanup --section 'File Explorer*' /path/to/hongkong-dump
+./extract-files.py --no-cleanup --section 'Compass*' /path/to/hongkong-dump
 ```
 
 The first command extracts the nezha `miuisystem-h4.apk`, which is not committed

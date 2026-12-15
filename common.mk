@@ -18,11 +18,12 @@ TARGET_USES_MIUI_SOUNDRECORDER ?= true
 # It replaces Glimpse, which stays with the flag false.
 TARGET_USES_MIUI_GALLERY ?= false
 
-# MIUI Notes and File Explorer are off by default, set the flag to true in the
-# device tree before inheriting this makefile (or in the environment) to install
-# one. Neither replaces another app.
+# MIUI Notes, File Explorer and Compass are off by default, set the flag to true
+# in the device tree before inheriting this makefile (or in the environment) to
+# install one. None of them replaces another app.
 TARGET_USES_MIUI_NOTES ?= false
 TARGET_USES_MIUI_FILEEXPLORER ?= false
+TARGET_USES_MIUI_COMPASS ?= false
 
 # The scanner opens the QR results of the Nezha and Hongkong cameras of
 # redwood-miuicamera. Aperture and the Redwood camera have their own, so it is
@@ -85,4 +86,10 @@ PRODUCT_PACKAGES += \
 # Permissions
 PRODUCT_COPY_FILES += \
     $(XIAOMIAPPS_PATH)/configs/permissions/privapp-permissions-miuifileexplorer.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-miuifileexplorer.xml
+endif
+
+# MIUI Compass, a normal (non privileged) app so it needs no privapp allowlist
+ifeq ($(TARGET_USES_MIUI_COMPASS),true)
+PRODUCT_PACKAGES += \
+    MIUICompassGlobal
 endif
