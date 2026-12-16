@@ -1,0 +1,26 @@
+diff --git a/res/layout/fragment_note_editor.xml b/res/layout/fragment_note_editor.xml
+index 1e218b6..1c8d5de 100644
+--- a/res/layout/fragment_note_editor.xml
++++ b/res/layout/fragment_note_editor.xml
+@@ -4,7 +4,7 @@
+     <miuix.springback.view.SpringBackLayout android:id="@id/editor_spring_back" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" app:scrollOrientation="vertical" app:springBackMode="top|bottom" />
+     <include android:layout_gravity="start|top" android:id="@id/editor_folder_indicator" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_marginStart="@dimen/folder_indicator_margin_start" layout="@layout/editor_folder_indicator" />
+     <com.miui.notes.notesui.feature.note.presentation.detail.components.RecommendBubbleView android:gravity="bottom" android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/recommend_bubble" android:background="@drawable/bg_recommend_bubble_gradient" android:visibility="gone" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="@dimen/recommend_bubble_overlay_height" android:paddingStart="@dimen/recommend_bubble_padding_h" android:paddingEnd="@dimen/recommend_bubble_padding_h" />
+-    <com.miui.notes.notesui.feature.common.voicemodule.InputBarView android:layout_gravity="bottom" android:id="@id/editor_input_bar_trigger" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/input_bar_trigger_margin_bottom" android:layout_marginHorizontal="@dimen/input_bar_trigger_margin_horizontal" />
++    <com.miui.notes.notesui.feature.common.voicemodule.InputBarView android:layout_gravity="bottom" android:id="@id/editor_input_bar_trigger" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/input_bar_trigger_margin_bottom" android:layout_marginHorizontal="@dimen/input_bar_trigger_margin_horizontal" />
+     <include android:layout_gravity="center|bottom" android:layout_width="match_parent" android:layout_height="56.0dp" layout="@layout/note_editor_toolbar" />
+     <include android:layout_gravity="bottom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="12.0dp" layout="@layout/overlay_audio_recording" />
+ </FrameLayout>
+diff --git a/res/layout/note_editor_toolbar.xml b/res/layout/note_editor_toolbar.xml
+index 15252db..e7bf521 100644
+--- a/res/layout/note_editor_toolbar.xml
++++ b/res/layout/note_editor_toolbar.xml
+@@ -4,7 +4,7 @@
+     <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:background="@drawable/bg_editor_toolbar" android:focusable="true" android:clickable="true" android:layout_width="@dimen/editor_toolbar_phone_width" android:layout_height="match_parent" android:importantForAccessibility="no" android:paddingHorizontal="4.0dp" android:defaultFocusHighlightEnabled="false" android:clipToOutline="true">
+         <FrameLayout android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="5.0">
+             <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/quickActionsBar" android:layout_width="match_parent" android:layout_height="match_parent">
+-                <FrameLayout android:id="@id/askAiContainer" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
++                <FrameLayout android:id="@id/askAiContainer" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="0.0">
+                     <ImageButton android:layout_gravity="center" android:id="@id/btnAskAi" android:background="?android:selectableItemBackgroundBorderless" android:padding="0.0dp" android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/ic_input_ai_star_left" android:scaleType="fitCenter" android:contentDescription="@string/editor_action_ask_ai" />
+                 </FrameLayout>
+                 <FrameLayout android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
