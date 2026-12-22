@@ -3,10 +3,10 @@
 system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem-h4.apk;EXTRACT_ONLY|a7533ba387b304a14bd4c76bfa0369d8ee6d405a
 
 # Scanner, the camera hands QR results to it
-mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiScanner.apk|e2f1d2cd0e5d70eb62c80f0db07cbdb7b1715929|7adcc692ab120cdd68459137508d22e2bf59f80c
+mi_ext/product/data-app/MiuiScanner/MiuiScanner.apk:system/app/MiuiScanner/MiuiScanner.apk|e2f1d2cd0e5d70eb62c80f0db07cbdb7b1715929|a3fac0d05413152df3873c1f6985c9a075374656
 
 # Sound Recorder, from the nezha dump too. Rebuilt in full, see extract-files.py
-mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|aaca124fee370bc98274846b88d24bf9aa9e9831
+mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTargetSdk30Global.apk:system/priv-app/MIUISoundRecorder/MIUISoundRecorder.apk;OVERRIDES=Recorder|65617569da31f38a4f7582c28c28dacba3c67b20|9b6f7b9c0e7c45265fa938996a7c3a06e7554a7f
 
 # Where the Gallery apps come from: MediaEditor and ExtraPhoto are from the nezha dump too, the
 # Gallery is from the dada (Xiaomi 15) dump OS3.0.305.0.WOCEUXM because the nezha
@@ -20,12 +20,12 @@ mi_ext/product/data-app/MIUISoundRecorderTargetSdk30Global/MIUISoundRecorderTarg
 # when the stock APK changes.
 
 # Gallery apps - nezha
-product/data-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk:system/priv-app/MiuiMediaEditor/MiuiMediaEditor.apk|e0b008690f99bf1adc4f1bd827065f00cf50ffc1|0b6799de349234191d1bc99fcc1d6958caf5cfb9
-product/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk:system/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk|0ed23543a692fe16a5cf3ea3e05f18a70bd492d4|9e224ddb01181e00c6a588c94fc9cdf7e87e2f54
+product/data-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk:system/priv-app/MiuiMediaEditor/MiuiMediaEditor.apk|e0b008690f99bf1adc4f1bd827065f00cf50ffc1|06e2f1bd05649b6f693411b540c0202452e8210e
+product/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk:system/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk|0ed23543a692fe16a5cf3ea3e05f18a70bd492d4|7361fd8eab2c0537c9bcc1dc5701c66c6ffe47bb
 
 # Gallery apps - dada
 system_ext/app/miuisystem/miuisystem.apk:system/etc/miui-build/miuisystem.apk;EXTRACT_ONLY|a0ac9c308b7d1b7357d749cdcd2699c57990db30
-product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk;OVERRIDES=Glimpse|2d727b3bb24caa9ba763247a15c6b5e1815092fb|95dffb9e08e4380dadd951b72b5963d89a98cb86
+product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk;OVERRIDES=Glimpse|2d727b3bb24caa9ba763247a15c6b5e1815092fb|60fd6b1cfe8a5a783b625ab1e078056d592f4080
 
 # Notes and File Explorer, from the hongkong dump OS4.0.5.0.XFRMIXM. Rebuilt in full
 # against the nezha miuisystem-h4.apk, so extract the 'Xiaomi apps*' section of the
@@ -35,10 +35,10 @@ product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk:system/priv-app/MIUIGal
 # Add the hash of the rebuilt APK to the line after the first build.
 
 # Notes - hongkong
-mi_ext/product/data-app/MIUINotes/MIUINotes.apk:system/priv-app/MIUINotes/MIUINotes.apk|9715c8604eb3c71b82d928661795d52e8c1aac20|e9c87431fb8bdebbdfade241d61d5076691feb91
+mi_ext/product/data-app/MIUINotes/MIUINotes.apk:system/priv-app/MIUINotes/MIUINotes.apk|9715c8604eb3c71b82d928661795d52e8c1aac20|7dc0f426708d43dcf4427d58561163c1cb186a11
 
 # File Explorer - hongkong
-product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk|8513164088053a2e04b8ecfa7dc01dcdbb566c80|958914339e5401a31edefee72f0eeee145d05732
+product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MIUIFileExplorer/MIUIFileExplorer.apk|8513164088053a2e04b8ecfa7dc01dcdbb566c80|29ad2d19e052928732e6960351293475eb0600d3
 
 # Compass, from the hongkong dump OS4.0.5.0.XFRMIXM. Keeps its stock resources, only the code
 # and the manifest are rebuilt (against the nezha miuisystem-h4.apk, see above):
@@ -46,4 +46,4 @@ product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk:system/priv-app/MI
 # Add the hash of the patched APK to the line after the first build.
 
 # Compass - hongkong
-mi_ext/product/data-app/MIUICompassGlobal/MIUICompassGlobal.apk:system/app/MIUICompassGlobal/MIUICompassGlobal.apk|a50175d20f6e7afb2cb0fd4aabaeafdc88e43304|f6bc194977d79fde102ec0b735b5bfcc399d51fe
+mi_ext/product/data-app/MIUICompassGlobal/MIUICompassGlobal.apk:system/app/MIUICompassGlobal/MIUICompassGlobal.apk|a50175d20f6e7afb2cb0fd4aabaeafdc88e43304|26aadc743358807e8d49c623c4754f48dab06b87
