@@ -1,0 +1,16 @@
+diff --git a/smali_classes2/wi/i.smali b/smali_classes2/wi/i.smali
+index f714b0a1a8..68c7032d86 100644
+--- a/smali_classes2/wi/i.smali
++++ b/smali_classes2/wi/i.smali
+@@ -362,8 +362,11 @@
+     .locals 7
+ 
+     # No Xiaomi consent or account gate: run the feature straight away.
++    if-eqz p2, :cond_skip
++
+     invoke-interface {p2}, Lgv/a;->invoke()Ljava/lang/Object;
+ 
++    :cond_skip
+     return-void
+ 
+     invoke-virtual {p0}, Lwi/i;->c()Lwi/l;

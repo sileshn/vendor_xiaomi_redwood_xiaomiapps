@@ -1,0 +1,41 @@
+diff --git a/smali_classes3/com/miui/maml/NotifierManager$DarkModeNotifier.smali b/smali_classes3/com/miui/maml/NotifierManager$DarkModeNotifier.smali
+index e020ef832c..b0dd51b108 100644
+--- a/smali_classes3/com/miui/maml/NotifierManager$DarkModeNotifier.smali
++++ b/smali_classes3/com/miui/maml/NotifierManager$DarkModeNotifier.smali
+@@ -210,21 +210,10 @@
+ .end method
+ 
+ .method private updateDarkWallpaperMode()V
+-    .locals 3
+-
+-    iget-object v0, p0, Lcom/miui/maml/NotifierManager$BaseNotifier;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v0
+-
+-    iget-object v1, p0, Lcom/miui/maml/NotifierManager$DarkModeNotifier;->mDarkWallpaperModeName:Ljava/lang/String;
+-
+-    const/4 v2, 0x1
+-
+-    invoke-static {v0, v1, v2}, Landroid/provider/MiuiSettings$System;->getBoolean(Landroid/content/ContentResolver;Ljava/lang/String;Z)Z
++    .locals 1
+ 
+-    move-result v0
++    # No MIUI wallpaper dimming setting on AOSP/LineageOS.
++    const/4 v0, 0x0
+ 
+     iput-boolean v0, p0, Lcom/miui/maml/NotifierManager$DarkModeNotifier;->mIsDarkWallpaperMode:Z
+ 
+diff --git a/smali_classes3/com/miui/maml/util/HideSdkDependencyUtils.smali b/smali_classes3/com/miui/maml/util/HideSdkDependencyUtils.smali
+index 88b7cd5913..fbaaae9fa1 100644
+--- a/smali_classes3/com/miui/maml/util/HideSdkDependencyUtils.smali
++++ b/smali_classes3/com/miui/maml/util/HideSdkDependencyUtils.smali
+@@ -1299,6 +1299,7 @@
+     check-cast v1, Ljava/lang/String;
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    .catchall {:try_start_0 .. :try_end_0} :catch_0
+ 
+     return-object v1
+ 

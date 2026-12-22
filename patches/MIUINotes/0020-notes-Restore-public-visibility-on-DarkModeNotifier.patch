@@ -1,0 +1,22 @@
+diff --git a/smali_classes2/com/miui/maml/NotifierManager$DarkModeNotifier.smali b/smali_classes2/com/miui/maml/NotifierManager$DarkModeNotifier.smali
+index 01eb299413..a7aace13f3 100644
+--- a/smali_classes2/com/miui/maml/NotifierManager$DarkModeNotifier.smali
++++ b/smali_classes2/com/miui/maml/NotifierManager$DarkModeNotifier.smali
+@@ -254,7 +254,7 @@
+     return-void
+ .end method
+ 
+-.method protected onRegister()V
++.method public onRegister()V
+     .locals 2
+ 
+     iget-object v0, p0, Lcom/miui/maml/NotifierManager$BaseNotifier;->mContext:Landroid/content/Context;
+@@ -278,7 +278,7 @@
+     return-void
+ .end method
+ 
+-.method protected onUnregister()V
++.method public onUnregister()V
+     .locals 2
+ 
+     iget-object v0, p0, Lcom/miui/maml/NotifierManager$BaseNotifier;->mContext:Landroid/content/Context;

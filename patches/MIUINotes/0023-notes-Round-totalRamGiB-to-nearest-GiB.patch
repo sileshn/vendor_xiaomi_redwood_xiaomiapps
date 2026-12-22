@@ -1,0 +1,15 @@
+diff --git a/smali_classes4/com/miui/compat/AospCompat.smali b/smali_classes4/com/miui/compat/AospCompat.smali
+index b222bd225c..3cde48ad67 100644
+--- a/smali_classes4/com/miui/compat/AospCompat.smali
++++ b/smali_classes4/com/miui/compat/AospCompat.smali
+@@ -123,6 +123,10 @@
+ 
+     move-result-wide v1
+ 
++    const-wide/32 v3, 0x80000
++
++    add-long/2addr v1, v3
++
+     const-wide/32 v3, 0x100000
+ 
+     div-long/2addr v1, v3
